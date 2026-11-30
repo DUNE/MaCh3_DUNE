@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <chrono>
 #include <iomanip>
@@ -45,7 +46,7 @@ int main(int argc, char * argv[]) {
   auto FitManager = MaCh3ManagerFactory(argc, argv);
 
   bool PrintIntegral = GetFromManager<bool>(FitManager->raw()["EventRates"]["PrintIntegral"],true,__FILE__,__LINE__);
-  
+
   //###############################################################################################################################
   //Create SampleHandlerBase objects
   auto [param_handler, samples] = MaCh3DuneFactory(FitManager);
@@ -61,7 +62,12 @@ int main(int argc, char * argv[]) {
     }
     handler->Reweight();
     for (int iSample=0; iSample<handler->GetNSamples(); iSample++) {
+
+      // Original weighted MC histogram
       DUNEHists.push_back(M3::Clone(handler->GetMCHist(iSample)));
+
+      // New unweighted MC histogram
+      DUNEHists.push_back(M3::Clone(handler->GetMCHistUnweighted(iSample)));
 
       std::string EventRateString = fmt::format("{:.2f}", handler->GetMCHist(iSample)->Integral());
       MACH3LOG_INFO("Event rate for {} : {:<5}", handler->GetSampleTitle(iSample), EventRateString);
@@ -135,3 +141,4 @@ int main(int argc, char * argv[]) {
 
   //###############################################################################################################################
 }
+

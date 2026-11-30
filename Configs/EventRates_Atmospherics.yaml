@@ -2,7 +2,7 @@
 #=============================================================================
 
 General:
-  OutputFile: "DuneEventRates_Y_wrong.root"
+  OutputFile: "DuneEventRates_3hadbins_all.root"
 
   DUNESamples:
     - "Configs/Samples/SampleHandler_FD_Atm.yaml"
@@ -46,7 +46,7 @@ EventRates:
 #=============================================================================
 
 PlotSliceHistograms:
-  InputHistogramFileName: "DuneEventRates_Y.root"
+  InputHistogramFileName: "DuneEventRates_3hadbins_all_wrong.root"
   SliceAxis: 2
   LogX: false
   LogY: true
@@ -71,7 +71,8 @@ LLHScan:
     # Add physical ranges for special params whose priors/errors may not be well well-defined
   ScanRanges:
     delta_cp: [-3.14,3.14]
-    delm2_23: [-0.00273,-0.00229]
+    delm2_23: [0.00229,0.00273]
+    #delm2_23: [-0.00273,-0.00229]
 
 #=============================================================================
 

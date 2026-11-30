@@ -7,7 +7,7 @@
 void FindMinimumBinContent()
 {
     // Open ROOT file
-    TFile *file = TFile::Open("DuneEventRates_Y.root", "READ");
+    TFile *file = TFile::Open("DuneEventRates_modified.root", "READ");
 
     if (!file || file->IsZombie()) {
         std::cerr << "Error: Cannot open DuneEventRates.root" << std::endl;
