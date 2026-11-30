@@ -2,7 +2,7 @@
 #=============================================================================
 
 General:
-  OutputFile: "DuneEventRates_Y_wrong.root"
+  OutputFile: "DuneEventRates.root"
 
   DUNESamples:
     - "Configs/Samples/SampleHandler_FD_Atm.yaml"
@@ -63,6 +63,7 @@ LLHScan:
     # don't make LLH for certain systematic groups
     # LLHScanSkipVector: ["b_"]
     # Save individual sample contributions to the LLH
+  LLHScanSkipVector: ["r_", "w_", "elecdensity_"]
   LLHScanBySample: true
     # Number of points we run LLH scans for each systematic
   LLHScanPoints: 50
@@ -71,7 +72,6 @@ LLHScan:
     # Add physical ranges for special params whose priors/errors may not be well well-defined
   ScanRanges:
     delta_cp: [-3.14,3.14]
-    delm2_23: [-0.00273,-0.00229]
 
 #=============================================================================
 
