@@ -7,9 +7,10 @@
 #include "TSpline.h"
 
 void EmitXSecConfig(
+    std::string const &ofn,
     std::vector<std::pair<std::string, std::vector<float>>> const
         &EventSplineMetadata) {
-  std::ofstream fout("cfg.yml");
+  std::ofstream fout(ofn);
 
   fout << "---\nSystematics:";
 
@@ -50,6 +51,13 @@ void EmitXSecConfig(
 
 int main(int argc, char *argv[]) {
 
+  if (argc < 4) {
+    std::cout << "runlike: " << argv[0]
+              << " <sample_cfg.yml> <outbinsplinef.root> <outsystcfg.yml>"
+              << std::endl;
+    return 1;
+  }
+
   auto sh = std::make_unique<dune::beam::SampleHandlerBeamWinter26<true>>(
       argv[1], nullptr, nullptr);
 
@@ -70,7 +78,7 @@ int main(int argc, char *argv[]) {
     }
   }
 
-  EmitXSecConfig(EventSplineMetadata);
+  EmitXSecConfig(argv[3], EventSplineMetadata);
 
   // would be nice to check that these are the right projections, but
   // BinningHandler doesn't provide that info in the public interface
@@ -79,7 +87,7 @@ int main(int argc, char *argv[]) {
   auto xbins = Binning->GetBinEdges(0, 2);
   std::vector<double> ybins = {0, 1};
 
-  TFile fout("fout.root", "RECREATE");
+  TFile fout(argv[2], "RECREATE");
   switch (ndims - 2) {
   case 1: {
     TH2F *BinningHist =

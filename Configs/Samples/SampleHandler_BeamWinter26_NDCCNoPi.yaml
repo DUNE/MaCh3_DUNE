@@ -17,22 +17,21 @@ InputFiles:
     #   file_location: "Inputs/DUNE_CAF_files/fardet-vd_mc_list-merge_physics_cafmaker_dunevd10kt_1x8x6_3view_30deg_runreco-nuenergy_geov3_root-tuple_merged_skip*.root"}
 
 Samples: [
-  BeamND_numode_CCNumuLike,
+  BeamND_numode_CCNumuNoPi,
 ]
 
 POT:
   numode_nd: 1E18
 
-BeamND_numode_CCNumuLike:
-  SampleName: BeamND_numode_CCNumuLike
-  SampleTitle: BeamND_numode_CCNumuLike
+BeamND_numode_CCNumuNoPi:
+  SampleName: BeamND_numode_CCNumuNoPi
+  SampleTitle: BeamND_numode_CCNumuNoPi
 
   MCEventsTags: [ numode_nd, ]
 
   SelectionCuts:
-    # enum Sample { kRejected = 0, kNuMuCCLike, kNuECCLike, kNCLike };
     - KinematicStr: RecoSample
-      Bounds: [0.5, 1.5]
+      Bounds: [1.5, 3.5]
 
   Binning:
     VarStr: [ RecoNeutrinoEnergy, RecoLeptonEnergy ]
@@ -52,5 +51,5 @@ BeamND_numode_CCNumuLike:
     - Name: "FHC_numu_x_numu"
       LatexName: "FHC_numu_x_numu"
       mtuplefile: [""]
-      splinefile: "./fout.root"
+      splinefile: ""
 
