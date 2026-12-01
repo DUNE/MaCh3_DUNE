@@ -8,10 +8,6 @@ _MaCh3_Safe_Include_Start_ //{
 
 #include "duneanasel/skimmers/MaCh3Winter26SkimModels.h"
 
-#include "duneanasel/common/TruthTools.h"
-#include "duneanasel/fd/beam/Observables.h"
-#include "duneanasel/fd/beam/Selections.h"
-
 #include "ROOT/RNTuple.hxx"
 #include "ROOT/RNTupleReader.hxx"
 
@@ -29,7 +25,7 @@ _MaCh3_Safe_Include_Start_ //{
 
     rdr->LoadEntry(0);
 
-    return float(*meta.pot_processed);
+    return float(meta.processed.swap_pot->at(0));
   }
 
   std::vector<std::pair<std::string, std::vector<float>>>
@@ -43,9 +39,9 @@ _MaCh3_Safe_Include_Start_ //{
 
     std::vector<std::pair<std::string, std::vector<float>>> param_metadata;
 
-    for (size_t i = 0; i < meta.param_names->size(); ++i) {
-      param_metadata.emplace_back(meta.param_names->at(i),
-                                  meta.param_knots->at(i));
+    for (size_t i = 0; i < meta.syst.param_names->size(); ++i) {
+      param_metadata.emplace_back(meta.syst.param_names->at(i),
+                                  meta.syst.param_knots->at(i));
     }
 
     return param_metadata;

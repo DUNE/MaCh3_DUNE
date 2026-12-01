@@ -8,7 +8,7 @@ InputFiles:
   PrepSplineFile: false
   MCEvents:
     - Tag: numode_nd
-      FileLocation: "../Inputs/BeamWinter26/ND_numu_skimmed.root"
+      FileLocation: "../Inputs/BeamWinter26/ND_numu_skimmed.caftuple.root"
     # If set to greater than 0, then events are skipped during reading with
     #   probability DownsampleFraction
       # DownsampleFraction: 0.5

@@ -8,7 +8,7 @@ InputFiles:
   PrepSplineFile: false
   MCEvents:
     - Tag: numode_nd
-      FileLocation: "../Inputs/BeamWinter26/ND_numu_skimmed.root"
+      FileLocation: "../Inputs/BeamWinter26/ND_numu_skimmed.caftuple.root"
     # If set to greater than 0, then events are skipped during reading with
     #   probability DownsampleFraction
       # DownsampleFraction: 0.5
@@ -17,20 +17,19 @@ InputFiles:
     #   file_location: "Inputs/DUNE_CAF_files/fardet-vd_mc_list-merge_physics_cafmaker_dunevd10kt_1x8x6_3view_30deg_runreco-nuenergy_geov3_root-tuple_merged_skip*.root"}
 
 Samples: [
-  BeamND_numode_CCNumuLike,
+  BeamND_numode_CCNumuInc,
 ]
 
 POT:
   numode_nd: 1E18
 
-BeamND_numode_CCNumuLike:
-  SampleName: BeamND_numode_CCNumuLike
-  SampleTitle: BeamND_numode_CCNumuLike
+BeamND_numode_CCNumuInc:
+  SampleName: BeamND_numode_CCNumuInc
+  SampleTitle: BeamND_numode_CCNumuInc
 
   MCEventsTags: [ numode_nd, ]
 
   SelectionCuts:
-    # enum Sample { kRejected = 0, kNuMuCCLike, kNuECCLike, kNCLike };
     - KinematicStr: RecoSample
       Bounds: [0.5, 1.5]
 

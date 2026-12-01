@@ -6,8 +6,6 @@
 #include "TH3.h"
 #include "TSpline.h"
 
-static const std::string SplineName = "Winter26Xsec";
-
 void EmitXSecConfig(
     std::vector<std::pair<std::string, std::vector<float>>> const
         &EventSplineMetadata) {
@@ -17,13 +15,7 @@ void EmitXSecConfig(
 
   std::string group = "Xsec";
   for (int pi = 0; pi < EventSplineMetadata.size(); ++pi) {
-    auto [pname, pknots] = EventSplineMetadata[pi];
-
-    for (auto &c : pname) {
-      if (c == '_') {
-        c = '-';
-      }
-    }
+    auto const &[pname, pknots] = EventSplineMetadata[pi];
 
     if (pname.substr(0, 6) == "Target") {
       group = "Flux";
@@ -46,12 +38,12 @@ void EmitXSecConfig(
       PreFitValue: 0.0
     SplineInformation:
       Mode: [ 0 ]
-      SplineName: {1}
+      SplineName: {0}
     StepScale: 0.4
     Type: Spline
-    ParameterGroup: {2}
+    ParameterGroup: {1}
 )""",
-        pname, SplineName, group);
+        pname, group);
     break;
   }
 }
@@ -69,7 +61,16 @@ int main(int argc, char *argv[]) {
   }
   int ndims = Binning->GetNDim(0);
 
-  EmitXSecConfig(sh->EventSplineMetadata);
+  auto EventSplineMetadata = sh->EventSplineMetadata;
+  for (auto &[pname, pknots] : EventSplineMetadata) {
+    for (auto &c : pname) {
+      if (c == '_') {
+        c = '-';
+      }
+    }
+  }
+
+  EmitXSecConfig(EventSplineMetadata);
 
   // would be nice to check that these are the right projections, but
   // BinningHandler doesn't provide that info in the public interface
@@ -105,8 +106,8 @@ int main(int argc, char *argv[]) {
   sh->Reweight();
   std::vector<double> nominal = sh->GetMCArray();
 
-  for (int pi = 0; pi < sh->EventSplineMetadata.size(); ++pi) {
-    auto const &[pname, pknots] = sh->EventSplineMetadata[pi];
+  for (int pi = 0; pi < EventSplineMetadata.size(); ++pi) {
+    auto const &[pname, pknots] = EventSplineMetadata[pi];
 
     std::vector<TGraph> splines(Binning->GetNBins());
     std::vector<std::string> splnm(Binning->GetNBins());
@@ -146,10 +147,9 @@ int main(int argc, char *argv[]) {
                 if (havey) {
                   y = fmt::format("_{}", yi);
                 }
-                splnm[gbin] =
-                    fmt::format("dev_{}_{}_sp_{}_{}{}", SplineName,
-                                modes.GetSplineSuffixFromMaCh3Mode(mi), ei, xi,
-                                y);
+                splnm[gbin] = fmt::format(
+                    "dev_{}_{}_sp_{}_{}{}", pname,
+                    modes.GetSplineSuffixFromMaCh3Mode(mi), ei, xi, y);
               }
             }
           }
@@ -162,15 +162,15 @@ int main(int argc, char *argv[]) {
       // if (!splines[si].GetN()) {
       //   continue;
       // }
-      TSpline3 spline(splnm[si].c_str(), splines[si].GetX(),
-                      splines[si].GetY(), splines[si].GetN());
+      TSpline3 spline(splnm[si].c_str(), splines[si].GetX(), splines[si].GetY(),
+                      splines[si].GetN());
       fout.WriteTObject(&spline, splnm[si].c_str());
       written_sp++;
     }
 
-    fmt::print(
-        "Done {}, wrote {}/{} splines which covered bins containing events.\n",
-        pname, written_sp, splines.size());
+    fmt::print("Done {}, wrote {}/{} splines which covered bins containing "
+               "events.\n",
+               pname, written_sp, splines.size());
     break;
   }
   fout.Close();
