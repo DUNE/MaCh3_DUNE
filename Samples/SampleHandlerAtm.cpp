@@ -273,7 +273,7 @@ void SampleHandlerAtm::RegisterFunctionalParameters() {
       for (size_t iSyst=0;iSyst<ParVals.size();iSyst++) {
 	//DB The minus accounts for the fact we only want the "difference" in ratio
 	if (ParVals[iSyst]>0) Event.TotalDetectorSystematicWeight *= 1.0 + ParVals[iSyst]*(Event.DetectorSystematicRatiosPlus[iSyst] - 1.0);
-	else Event.TotalDetectorSystematicWeight *= 1.0 - ParVals[iSyst]*(Event.DetectorSystematicRatiosMinus[iSyst] - 1.0);
+	else Event.TotalDetectorSystematicWeight *= 1.0 - ParVals[iSyst]*(Event.DetectorSystematicRatiosMinus[iSyst] - 1.0); //CD Switch sign before ParVals because the Minus template corresponds to -1sigma
       }
     });
   }
@@ -706,8 +706,8 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
     for (size_t iSyst=0;iSyst<DetectorSystematicParameterNames.size();iSyst++) {
       std::string paramName = DetectorSystematicParameterNames[iSyst];
       bool useDoubleTemplates = DetectorSystematicTemplateMap.at(paramName);
-      TH1* HistogramPlus = RatioHistogramsPlus[iSyst][SampIndex];
-      TH1* HistogramMinus = RatioHistogramsMinus[iSyst][SampIndex];
+      TH1* HistogramPlus = RatioHistogramsPlus[iSyst][SampIndex];  //+1sigma variations
+      TH1* HistogramMinus = RatioHistogramsMinus[iSyst][SampIndex]; //-1 sigma variations
 
       if (HistogramPlus->GetDimension()!=HistogramMinus->GetDimension()){
           MACH3LOG_ERROR("Positive and negative variations of detector systematics do not have the same number of dimensions!");
@@ -756,12 +756,10 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
       }
 
       //DB Could probably do something smarter than just using ROOT histogram bin finding
-      /*double Weight = RatioHistograms[iSyst][SampIndex]->GetBinContent(HistogramBinIndex);
-      dunemcSamples[iEvent].DetectorSystematicRatios[iSyst] = Weight;*/
       double WeightPlus = RatioHistogramsPlus[iSyst][SampIndex]->GetBinContent(HistogramBinIndexPlus);
       dunemcSamples[iEvent].DetectorSystematicRatiosPlus[iSyst] = WeightPlus;
       double WeightMinus = RatioHistogramsMinus[iSyst][SampIndex]->GetBinContent(HistogramBinIndexMinus);
-      if (!useDoubleTemplates) WeightMinus = 2 - WeightPlus;
+      if (!useDoubleTemplates) WeightMinus = 2 - WeightPlus; //then build the -1sigma weight symmetric to the +1sigma weight
       dunemcSamples[iEvent].DetectorSystematicRatiosMinus[iSyst] = WeightMinus;
     }
   }
