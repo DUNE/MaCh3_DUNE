@@ -1,5 +1,5 @@
 ---
-SampleHandlerName: "BeamWinter26ND"
+SampleHandlerName: "BeamWinter26ND-CCNoPi"
 
 MaCh3ModeConfig: "Configs/CovObjs/MaCh3Modes_GENIE.yaml"
 BinningFile: "Configs/Samples/BeamParameterBinning.yaml"

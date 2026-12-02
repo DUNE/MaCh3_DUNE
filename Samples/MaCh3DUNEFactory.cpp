@@ -16,6 +16,10 @@ SampleHandlerBase* GetMaCh3DuneInstance(std::string SampleType, std::string Samp
 // ###############################################################
   SampleHandlerBase *Sample;
 
+  std::string sample_name = SampleType;
+
+  SampleType = sample_name.substr(0,sample_name.find_first_of('-'));
+
   if (SampleType == "BeamFD") {
     Sample = new SampleHandlerBeamFD(SampleConfig, param_handler.get(), BeamOscillator_);
   } else if (SampleType == "BeamND") {
