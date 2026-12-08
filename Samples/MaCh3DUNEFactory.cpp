@@ -51,8 +51,17 @@ std::shared_ptr<OscillationHandler> SetupOscillationHandler(std::unique_ptr<Mana
     MACH3LOG_ERROR("Tried to set up oscillator {} but found 0 oscillation parameters!", sample_name);
     throw MaCh3Exception("Oscillator has no oscillation parameters" __FILE__, __LINE__);
   }
+  // Collect the nuoscname field from each oscillation parameter
+  std::vector<std::string> nuosc_names;
+  std::vector<const M3::float_t*> nuosc_values;
+  nuosc_names.reserve(osc_params.size());
+  nuosc_values.reserve(osc_params.size());
 
-  return std::make_shared<OscillationHandler>(osc_config, true, osc_params, 12);
+  for (const auto& osc_par : osc_params) {
+    nuosc_names.emplace_back(osc_par.NuOscName);
+    nuosc_values.emplace_back(param_handler->RetPointer(osc_par.index));
+  }
+  return std::make_shared<OscillationHandler>(osc_config, true, nuosc_values, nuosc_names, 12);
 }
 
 // ###############################################################

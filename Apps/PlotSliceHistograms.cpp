@@ -1,7 +1,7 @@
 #include "Samples/MaCh3DUNEFactory.h"
 #include "Samples/SampleHandlerAtm.h"
 #include "Samples/DUNEUtils.h"
-#include "Fitters/MaCh3Factory.h"
+#include "Fitters/Algorithms/MaCh3Factory.h"
 
 int main(int argc, char * argv[]) {
   M3::Utils::MaCh3Usage(argc, argv);
