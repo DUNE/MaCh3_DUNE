@@ -29,17 +29,17 @@ InputFiles:
   DetectorSystematicsFileName: "Inputs/Atmospherics/DetectorSystematicsRatioHistograms/DetectorSystematicsRatioHistograms_Ereco_y_positive_and_negative.root" #both psoitive and negative variation templates
   DetectorSystematicsFileMD5Sum: "13f737a69e9f0eefc02d44fbfda98a50"
 
-    # Configuration to specify the binning of each systematic parameters' response ratio 
+  # Configuration to specify the binning of each systematic parameters' response ratio 
   DetectorSystematicsConfiguration:
     ModBox: ["RecoNeutrinoEnergy","RecoY"]
     Lifetime: ["RecoNeutrinoEnergy","RecoY"]
-    LifetimeWireMod: ["RecoNeutrinoEnergy","RecoY"]
     TransverseDiffusion: ["RecoNeutrinoEnergy"]
 
-  DetectorSystematicsDoubleTemplate: #when set to true, will look for 2 input templates in the input root file: one SystParName_SampleType(_positive) and on  SystParName_SampleType_negative. When set to false, only use SystParName_SampleType(_positive) and make the other template symmetric around 1. 
+  # CD When set to true, will look for 2 input templates in the input root file: one SystParName_SampleType(_positive) and on SystParName_SampleType_negative.
+  #    When set to false, only use SystParName_SampleType(_positive) and make the other template symmetric around 1. 
+  DetectorSystematicsDoubleTemplate: 
     ModBox: true
     Lifetime: true
-    LifetimeWireMod: false
     TransverseDiffusion: true
 
   HONDAFluxUncerSplineFileName: "Inputs/Atmospherics/HondaFluxTotalUncertaintySplines.root"

@@ -109,6 +109,16 @@ void SampleHandlerAtm::Init() {
 
   //=============================================================  
   //DB Input file containing the detector systematic spectra ratios, with the expectation that HistogramTitle is formatted as SYSTEMATICNAME_SAMPLENAME
+
+  //DB Figure out whether we have detector systematics configured -- required that any Detector Systematic parameter's group is "DetectorSystematic"
+  int NParams = ParHandler->GetNParameters();
+  for (int iParam=0;iParam<NParams;iParam++) {
+    if (ParHandler->IsParFromGroup(iParam,"DetectorSystematic")) {
+      std::string ParamName = ParHandler->GetParFancyName(iParam);
+      DetectorSystematicParameterNames.push_back(ParamName);
+    }
+  }
+  
   if (SampleManager->raw()["InputFiles"]["DetectorSystematicsFileName"]) {
     fDetectorSystematicsFileName = Get<std::string>(SampleManager->raw()["InputFiles"]["DetectorSystematicsFileName"],__FILE__,__LINE__);
     std::string DetectorSystematicsFileMD5Sum = Get<std::string>(SampleManager->raw()["InputFiles"]["DetectorSystematicsFileMD5Sum"],__FILE__,__LINE__);
@@ -126,8 +136,19 @@ void SampleHandlerAtm::Init() {
       throw MaCh3Exception(__FILE__, __LINE__);
     }
 
+    //DB We should probably skip any systematics which aren't defined in the detector systematic parameter config to avoid confusing printout
     for (const auto& item : DetectorSystematicManager) {
       std::string Key = item.first.as<std::string>();
+
+      bool IsDefinedSystematic = false;
+      for (size_t iParam=0;iParam<DetectorSystematicParameterNames.size();iParam++) {
+	if (Key == DetectorSystematicParameterNames[iParam]) {
+	  IsDefinedSystematic = true;
+	  break;
+	}
+      }
+      if (!IsDefinedSystematic) continue;
+      
       std::vector<int> KinematicParIndices;
       for (const auto& dimension : item.second) {
 	std::string Dimension = dimension.as<std::string>();
@@ -153,12 +174,23 @@ void SampleHandlerAtm::Init() {
 
     for (const auto& item : DetectorSystematicTemplateManager) {
       std::string Key = item.first.as<std::string>();
+
+      bool IsDefinedSystematic = false;
+      for (size_t iParam=0;iParam<DetectorSystematicParameterNames.size();iParam++) {
+        if (Key == DetectorSystematicParameterNames[iParam]) {
+          IsDefinedSystematic = true;
+          break;
+        }
+      }
+      if (!IsDefinedSystematic) continue;
+      
       bool doubleTemplate = item.second.as<bool>();
       DetectorSystematicTemplateMap[Key] = doubleTemplate;
     }
     for (const auto& [key, values] :  DetectorSystematicTemplateMap){
-      if (!values)
-        MACH3LOG_INFO("Detector systematic {} will use one single template. Is this intentional???",key);
+      if (!values) {
+        MACH3LOG_WARN("Detector systematic {} will use one single template. Is this intentional???",key);
+      }
     }
 
   } else {
@@ -615,22 +647,18 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
   }
   
   //DB Figure out whether we have detector systematics configured -- required that any Detector Systematic parameter's group is "DetectorSystematic"
-  int NParams = ParHandler->GetNParameters();
-  for (int iParam=0;iParam<NParams;iParam++) {
-    if (ParHandler->IsParFromGroup(iParam,"DetectorSystematic")) {
-      std::string ParamName = ParHandler->GetParFancyName(iParam);
-      DetectorSystematicParameterNames.push_back(ParamName);
-
-      //DB Check that the dimensions for this parameter are in the configured map
-      if (DetectorSystematicDimensionMap.count(ParamName) == 0) {
-	MACH3LOG_ERROR("Detector Systematic Parameter {} has no configuration to determine what the dimensions of the ratio spectra are binned in",ParamName);
-	throw MaCh3Exception(__FILE__, __LINE__);
-      }
-      //CD Check that the number of templates for this parameter are in the configured map
-      if (DetectorSystematicTemplateMap.count(ParamName) == 0) {
-        MACH3LOG_ERROR("Detector Systematic Parameter {} has no configuration to determine how many templates to load",ParamName);
-        throw MaCh3Exception(__FILE__, __LINE__);
-      }
+  for (size_t iParam=0;iParam<DetectorSystematicParameterNames.size();iParam++) {
+    std::string ParamName = DetectorSystematicParameterNames[iParam];
+    
+    //DB Check that the dimensions for this parameter are in the configured map
+    if (DetectorSystematicDimensionMap.count(ParamName) == 0) {
+      MACH3LOG_ERROR("Detector Systematic Parameter {} has no configuration to determine what the dimensions of the ratio spectra are binned in",ParamName);
+      throw MaCh3Exception(__FILE__, __LINE__);
+    }
+    //CD Check that the number of templates for this parameter are in the configured map
+    if (DetectorSystematicTemplateMap.count(ParamName) == 0) {
+      MACH3LOG_ERROR("Detector Systematic Parameter {} has no configuration to determine how many templates to load",ParamName);
+      throw MaCh3Exception(__FILE__, __LINE__);
     }
   }
 
