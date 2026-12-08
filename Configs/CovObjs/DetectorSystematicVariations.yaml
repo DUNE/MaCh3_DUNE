@@ -3,8 +3,8 @@
 Systematics:
 - Systematic:
     Names:
-      FancyName: Lifetime #swicth to LifetimeWireMod to use WireMod input
-      ParameterName: Lifetime #swicth to LifetimeWireMod to use WireMod input
+      FancyName: Lifetime
+      ParameterName: Lifetime
     SampleNames: ["ATM"]
     Error: 1.0
     FlatPrior: false

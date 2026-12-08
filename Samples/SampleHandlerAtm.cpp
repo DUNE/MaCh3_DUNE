@@ -696,30 +696,44 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
   }
 
   //DB Push the histograms into the vector
+  //   First search for the "normal" histogram (i.e. not suffix) or the "positive variation" histogram (suffixed with "_positive". One of these two must exist
+  //   Then check if the negative variation histogram (suffixed with "_negative" exists). If it doesn't fill it with the negative of the positive histogram
   for (size_t iParam=0;iParam<DetectorSystematicParameterNames.size();iParam++) {
     std::string paramName = DetectorSystematicParameterNames[iParam];
     bool useDoubleTemplates = DetectorSystematicTemplateMap.at(paramName);
+    
     for (size_t iSample=0;iSample<SampleDetails.size();iSample++) {
       std::string ExpectedHistogramName = DetectorSystematicParameterNames[iParam]+"_"+SampleDetails[iSample].SampleTitle;
       std::string ExpectedHistogramNamePos = DetectorSystematicParameterNames[iParam]+"_"+SampleDetails[iSample].SampleTitle+"_positive";
       std::string ExpectedHistogramNameNeg = DetectorSystematicParameterNames[iParam]+"_"+SampleDetails[iSample].SampleTitle+"_negative";
+
       TH1* Histogram = DetectorSystematicsFile->Get<TH1>(ExpectedHistogramName.c_str()); 
       TH1* HistogramPos = DetectorSystematicsFile->Get<TH1>(ExpectedHistogramNamePos.c_str());
+
       if (!HistogramPos && !Histogram) {
         MACH3LOG_ERROR("Did not find histogram: {} nor {} in file: {}",ExpectedHistogramName,ExpectedHistogramNamePos,fDetectorSystematicsFileName);
         DetectorSystematicsFile->ls();
         throw MaCh3Exception(__FILE__, __LINE__);
       }
-      if (!HistogramPos) RatioHistogramsPlus[iParam][iSample] = Histogram;
-      else RatioHistogramsPlus[iParam][iSample] = HistogramPos;
+      
+      if (!HistogramPos) {
+	RatioHistogramsPlus[iParam][iSample] = Histogram;
+      } else {
+	RatioHistogramsPlus[iParam][iSample] = HistogramPos;
+      }
+      
       TH1* HistogramNeg = DetectorSystematicsFile->Get<TH1>(ExpectedHistogramNameNeg.c_str());
       if (!HistogramNeg && useDoubleTemplates) {
         MACH3LOG_ERROR("Did not find histogram: {} in file: {}",ExpectedHistogramNameNeg,fDetectorSystematicsFileName);
         DetectorSystematicsFile->ls();
         throw MaCh3Exception(__FILE__, __LINE__);
       }
-      if (useDoubleTemplates) RatioHistogramsMinus[iParam][iSample] = HistogramNeg;
-      else RatioHistogramsMinus[iParam][iSample] = RatioHistogramsPlus[iParam][iSample];
+      
+      if (useDoubleTemplates) {
+	RatioHistogramsMinus[iParam][iSample] = HistogramNeg;
+      } else {
+	RatioHistogramsMinus[iParam][iSample] = RatioHistogramsPlus[iParam][iSample];
+      }
     }
   }
 
@@ -728,12 +742,13 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
     int SampIndex = dunemcSamples[iEvent].SampleIndex;
 
     //DB Save each systematics ratio factor
-    //dunemcSamples[iEvent].DetectorSystematicRatios.resize(DetectorSystematicParameterNames.size());
     dunemcSamples[iEvent].DetectorSystematicRatiosPlus.resize(DetectorSystematicParameterNames.size());
     dunemcSamples[iEvent].DetectorSystematicRatiosMinus.resize(DetectorSystematicParameterNames.size());
+    
     for (size_t iSyst=0;iSyst<DetectorSystematicParameterNames.size();iSyst++) {
       std::string paramName = DetectorSystematicParameterNames[iSyst];
       bool useDoubleTemplates = DetectorSystematicTemplateMap.at(paramName);
+
       TH1* HistogramPlus = RatioHistogramsPlus[iSyst][SampIndex];  //+1sigma variations
       TH1* HistogramMinus = RatioHistogramsMinus[iSyst][SampIndex]; //-1 sigma variations
 
@@ -758,26 +773,34 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
 	  MACH3LOG_ERROR("Misconfigured Detector Systematics Parameter {} - Config has given {} dimension for the spectra histogram, whereas the histogram itself has 1 dimension",DetectorSystematicParameterNames[iSyst],nConfiguredDimensions);
 	  throw MaCh3Exception(__FILE__, __LINE__);
 	}
+	
 	HistogramBinIndexPlus = HistogramPlus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)));
 	HistogramBinIndexMinus = HistogramMinus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)));
+	
       } else if (HistogramPlus->GetDimension() == 2) {
 	if (nConfiguredDimensions != 2) {
           MACH3LOG_ERROR("Misconfigured Detector Systematics Parameter {} - Config has given {} dimension for the spectra histogram, whereas the histogram itself has 2 dimensions",DetectorSystematicParameterNames[iSyst],nConfiguredDimensions);
           throw MaCh3Exception(__FILE__, __LINE__);
 	}
+
 	TH2* Histogram2DPlus = static_cast<TH2*>(HistogramPlus);
-	HistogramBinIndexPlus = Histogram2DPlus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)));
 	TH2* Histogram2DMinus = static_cast<TH2*>(HistogramMinus);
+	
+	HistogramBinIndexPlus = Histogram2DPlus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)));
         HistogramBinIndexMinus = Histogram2DMinus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)));
+	
       } else if (HistogramPlus->GetDimension() == 3) {
 	if (nConfiguredDimensions != 3) {
           MACH3LOG_ERROR("Misconfigured Detector Systematics Parameter {} - Config has given {} dimension for the spectra histogram, whereas the histogram itself has 3 dimensions",DetectorSystematicParameterNames[iSyst],nConfiguredDimensions);
           throw MaCh3Exception(__FILE__, __LINE__);
 	}
+
 	TH3* Histogram3DPlus = static_cast<TH3*>(HistogramPlus);
-	HistogramBinIndexPlus = Histogram3DPlus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[2],static_cast<int>(iEvent)));
 	TH3* Histogram3DMinus = static_cast<TH3*>(HistogramMinus);
+	
+	HistogramBinIndexPlus = Histogram3DPlus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[2],static_cast<int>(iEvent)));
         HistogramBinIndexMinus = Histogram3DMinus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[2],static_cast<int>(iEvent)));
+	
       } else {
 	MACH3LOG_ERROR("Found detector systematic ratio histogram which has more than 3 dimensions");
 	throw MaCh3Exception(__FILE__, __LINE__);
