@@ -11,8 +11,7 @@ x-anchors:
     Generated: 1.0
     PreFitValue: 1.0
 
-  mcmc-step-scale: &default_step
-    MCMC: 0.4
+  mcmc-step-scale: &default_step 0.4
 
   spline-info: &default_spline
     Mode:

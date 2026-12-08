@@ -9,6 +9,7 @@ Systematics:
     Names:
       FancyName: sin2th_12
       ParameterName: sin2th_12
+    NuOscName: sin2_th12
 
 
     SampleNames: ["BeamFD*", "ATM"]
@@ -19,8 +20,7 @@ Systematics:
     ParameterValues:
       Generated: 0.307
       PreFitValue: 0.307
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 
@@ -28,6 +28,7 @@ Systematics:
     Names:
       FancyName: sin2th_23
       ParameterName: sin2th_23
+    NuOscName: sin2_th23
 
 
     SampleNames: ["BeamFD*", "ATM"]
@@ -42,8 +43,7 @@ Systematics:
     ParameterValues:
       Generated: 0.546
       PreFitValue: 0.546
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 
@@ -51,6 +51,7 @@ Systematics:
     Names:
       FancyName: sin2th_13
       ParameterName: sin2th_13
+    NuOscName: sin2_th13
 
 
     SampleNames: ["BeamFD*", "ATM"]
@@ -61,8 +62,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0220
       PreFitValue: 0.0220
-    StepScale:
-      MCMC: 5.0
+    StepScale: 5.0
     Type: Oscillation
 
 
@@ -70,6 +70,7 @@ Systematics:
     Names:
       FancyName: delm2_12
       ParameterName: delm2_12
+    NuOscName: dm2_12
 
 
     SampleNames: ["BeamFD*", "ATM"]
@@ -80,8 +81,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0000753
       PreFitValue: 0.0000753
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 
@@ -89,6 +89,7 @@ Systematics:
     Names:
       FancyName: delm2_23
       ParameterName: delm2_23
+    NuOscName: dm2_23
 
 
     SampleNames: ["BeamFD*", "ATM"]
@@ -101,8 +102,7 @@ Systematics:
     ParameterValues:
       Generated: 0.002536
       PreFitValue: 0.002536
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 
@@ -110,6 +110,7 @@ Systematics:
     Names:
       FancyName: delta_cp
       ParameterName: delta_cp
+    NuOscName: delta_cp
 
 
     SampleNames: ["BeamFD*", "ATM"]
@@ -123,8 +124,7 @@ Systematics:
     ParameterValues:
       Generated: -1.601
       PreFitValue: -1.601
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 
@@ -132,6 +132,7 @@ Systematics:
     Names:
       FancyName: baseline
       ParameterName: baseline
+    NuOscName: path_length
 
 
     SampleNames: ["BeamFD*", "ATM"]
@@ -142,8 +143,7 @@ Systematics:
     ParameterValues:
       Generated: 1284.9
       PreFitValue: 1284.9
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 
@@ -151,6 +151,7 @@ Systematics:
     Names:
       FancyName: density
       ParameterName: density
+    NuOscName: matter_density
 
 
     SampleNames: ["BeamFD*", "ATM"]
@@ -161,6 +162,5 @@ Systematics:
     ParameterValues:
       Generated: 2.6
       PreFitValue: 2.6
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation

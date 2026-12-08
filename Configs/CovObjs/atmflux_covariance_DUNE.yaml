@@ -15,8 +15,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 0.3
+    StepScale: 0.3
     Type: Functional
 
 - Systematic:
@@ -33,6 +32,5 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 0.3
+    StepScale: 0.3
     Type: Functional

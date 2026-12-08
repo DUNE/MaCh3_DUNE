@@ -18,8 +18,7 @@ Systematics:
       Mode:
       - 0
       SplineName: maqe
-    StepScale:
-      MCMC: 0.002
+    StepScale: 0.002
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -39,8 +38,7 @@ Systematics:
       Mode:
       - 0
       SplineName: pauli
-    StepScale:
-      MCMC: 0.02
+    StepScale: 0.02
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -60,8 +58,7 @@ Systematics:
       Mode:
       - 3
       SplineName: mares
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -81,8 +78,7 @@ Systematics:
       Mode:
       - 3
       SplineName: mvres
-    StepScale:
-      MCMC: 0.003
+    StepScale: 0.003
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -102,8 +98,7 @@ Systematics:
       Mode:
       - 16
       SplineName: mancres
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -123,8 +118,7 @@ Systematics:
       Mode:
       - 16
       SplineName: mvncres
-    StepScale:
-      MCMC: 6.0
+    StepScale: 6.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -145,8 +139,7 @@ Systematics:
       - 3
       - 16
       SplineName: thetadelta
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -167,8 +160,7 @@ Systematics:
       - 2
       - 15
       SplineName: ahtby
-    StepScale:
-      MCMC: 2.0
+    StepScale: 2.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -189,8 +181,7 @@ Systematics:
       - 2
       - 15
       SplineName: bhtby
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -211,8 +202,7 @@ Systematics:
       - 2
       - 15
       SplineName: cv1uby
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -233,8 +223,7 @@ Systematics:
       - 2
       - 15
       SplineName: cv2uby
-    StepScale:
-      MCMC: 2.0
+    StepScale: 2.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -257,8 +246,7 @@ Systematics:
       - 15
       - 16
       SplineName: frcexpi
-    StepScale:
-      MCMC: 3.0
+    StepScale: 3.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -281,8 +269,7 @@ Systematics:
       - 15
       - 16
       SplineName: frelaspi
-    StepScale:
-      MCMC: 5.0
+    StepScale: 5.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -305,8 +292,7 @@ Systematics:
       - 15
       - 16
       SplineName: frinelpi
-    StepScale:
-      MCMC: 2.0
+    StepScale: 2.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -329,8 +315,7 @@ Systematics:
       - 15
       - 16
       SplineName: frabspi
-    StepScale:
-      MCMC: 2.0
+    StepScale: 2.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -353,8 +338,7 @@ Systematics:
       - 15
       - 16
       SplineName: frpiprodpi
-    StepScale:
-      MCMC: 7.0
+    StepScale: 7.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -379,8 +363,7 @@ Systematics:
       - 15
       - 16
       SplineName: frcexn
-    StepScale:
-      MCMC: 2.0
+    StepScale: 2.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -405,8 +388,7 @@ Systematics:
       - 15
       - 16
       SplineName: frelasn
-    StepScale:
-      MCMC: 4.0
+    StepScale: 4.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -431,8 +413,7 @@ Systematics:
       - 15
       - 16
       SplineName: frineln
-    StepScale:
-      MCMC: 3.0
+    StepScale: 3.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -457,8 +438,7 @@ Systematics:
       - 15
       - 16
       SplineName: frabsn
-    StepScale:
-      MCMC: 4.0
+    StepScale: 4.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -483,8 +463,7 @@ Systematics:
       - 15
       - 16
       SplineName: frpiprodn
-    StepScale:
-      MCMC: 7.0
+    StepScale: 7.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -505,8 +484,7 @@ Systematics:
       - 9
       - 22
       SplineName: e2anu
-    StepScale:
-      MCMC: 0.03
+    StepScale: 0.03
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -527,8 +505,7 @@ Systematics:
       - 9
       - 22
       SplineName: e2bnu
-    StepScale:
-      MCMC: 0.07
+    StepScale: 0.07
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -549,8 +526,7 @@ Systematics:
       - 9
       - 22
       SplineName: e2anubar
-    StepScale:
-      MCMC: 0.02
+    StepScale: 0.02
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -571,8 +547,7 @@ Systematics:
       - 9
       - 22
       SplineName: e2bnubar
-    StepScale:
-      MCMC: 0.03
+    StepScale: 0.03
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -593,8 +568,7 @@ Systematics:
       - 9
       - 22
       SplineName: c12nu
-    StepScale:
-      MCMC: 0.3
+    StepScale: 0.3
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -615,8 +589,7 @@ Systematics:
       - 9
       - 22
       SplineName: c12nubar
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -636,8 +609,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nuncc2
-    StepScale:
-      MCMC: 0.03
+    StepScale: 0.03
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -657,8 +629,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nuncc3
-    StepScale:
-      MCMC: 0.06
+    StepScale: 0.06
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -678,8 +649,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nupcc2
-    StepScale:
-      MCMC: 0.04
+    StepScale: 0.04
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -699,8 +669,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nupcc3
-    StepScale:
-      MCMC: 0.05
+    StepScale: 0.05
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -720,8 +689,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nunpcc1
-    StepScale:
-      MCMC: 0.001
+    StepScale: 0.001
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -741,8 +709,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nunnc1
-    StepScale:
-      MCMC: 10.0
+    StepScale: 10.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -762,8 +729,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nunnc2
-    StepScale:
-      MCMC: 10.0
+    StepScale: 10.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -783,8 +749,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nunnc3
-    StepScale:
-      MCMC: 30.0
+    StepScale: 30.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -804,8 +769,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nupnc1
-    StepScale:
-      MCMC: 10.0
+    StepScale: 10.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -825,8 +789,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nupnc2
-    StepScale:
-      MCMC: 10.0
+    StepScale: 10.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -846,8 +809,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nupnc3
-    StepScale:
-      MCMC: 2.0
+    StepScale: 2.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -867,8 +829,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarncc1
-    StepScale:
-      MCMC: 4.0
+    StepScale: 4.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -888,8 +849,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarncc2
-    StepScale:
-      MCMC: 0.3
+    StepScale: 0.3
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -909,8 +869,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarncc3
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -930,8 +889,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarpcc1
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -951,8 +909,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarpcc2
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -972,8 +929,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarpcc3
-    StepScale:
-      MCMC: 2.0
+    StepScale: 2.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -993,8 +949,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarnnc1
-    StepScale:
-      MCMC: 10.0
+    StepScale: 10.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -1014,8 +969,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarnnc2
-    StepScale:
-      MCMC: 2.0
+    StepScale: 2.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -1035,8 +989,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarnnc3
-    StepScale:
-      MCMC: 4.0
+    StepScale: 4.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -1056,8 +1009,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarpnc1
-    StepScale:
-      MCMC: 10.0
+    StepScale: 10.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -1077,8 +1029,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarpnc2
-    StepScale:
-      MCMC: 10.0
+    StepScale: 10.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -1098,8 +1049,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarpnc3
-    StepScale:
-      MCMC: 5.0
+    StepScale: 5.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -1119,8 +1069,7 @@ Systematics:
       Mode:
       - 0
       SplineName: berpaa
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -1140,8 +1089,7 @@ Systematics:
       Mode:
       - 0
       SplineName: berpab
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -1161,8 +1109,7 @@ Systematics:
       Mode:
       - 0
       SplineName: berpad
-    StepScale:
-      MCMC: 0.04
+    StepScale: 0.04
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND*", "BeamFD*"]
@@ -1186,8 +1133,7 @@ Systematics:
       - 4
       - 9
       SplineName: nuexsec
-    StepScale:
-      MCMC: 5.0
+    StepScale: 5.0
     Type: Spline
 - Systematic:
     SampleNames: ["BeamND_FHC_CCnumu", "BeamFD*"]
@@ -1211,6 +1157,5 @@ Systematics:
       - 4
       - 9
       SplineName: nuemuxsec
-    StepScale:
-      MCMC: 5.0
+    StepScale: 5.0
     Type: Spline

@@ -20,8 +20,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -42,8 +41,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -64,8 +62,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -86,8 +83,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -108,8 +104,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -130,8 +125,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -152,8 +146,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -174,8 +167,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -196,8 +188,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -218,8 +209,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -240,8 +230,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -262,8 +251,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -284,8 +272,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -306,8 +293,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -328,8 +314,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -350,8 +335,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -372,8 +356,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -394,8 +377,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -416,8 +398,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -438,8 +419,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -460,8 +440,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -482,8 +461,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -504,8 +482,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -526,8 +503,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -548,8 +524,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -570,8 +545,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -592,8 +566,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -614,8 +587,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -636,8 +608,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -658,8 +629,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -680,8 +650,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -702,8 +671,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -724,8 +692,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -746,8 +713,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -768,8 +734,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -790,8 +755,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -812,8 +776,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -834,8 +797,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -856,8 +818,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -878,8 +839,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -900,8 +860,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -922,8 +881,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -944,8 +902,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -966,8 +923,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -988,8 +944,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1010,8 +965,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1032,8 +986,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1054,8 +1007,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1076,8 +1028,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1098,8 +1049,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1120,8 +1070,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1142,8 +1091,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1164,8 +1112,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1186,8 +1133,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1208,8 +1154,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1230,8 +1175,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1252,8 +1196,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1274,8 +1217,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1296,8 +1238,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1318,8 +1259,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1340,8 +1280,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1362,8 +1301,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1384,8 +1322,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1406,8 +1343,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1428,8 +1364,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1450,8 +1385,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1472,8 +1406,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1494,8 +1427,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1516,8 +1448,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1538,8 +1469,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1560,8 +1490,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1582,8 +1511,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1604,8 +1532,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1626,8 +1553,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1648,8 +1574,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1669,8 +1594,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1690,8 +1614,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1711,8 +1634,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1732,8 +1654,7 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01
 
 - Systematic:
     Names:
@@ -1753,5 +1674,4 @@ Systematics:
       Generator: 1.
       PreFitValue: 1.
     Type: Norm
-    StepScale:
-      MCMC: 0.01
+    StepScale: 0.01

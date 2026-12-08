@@ -18,6 +18,5 @@ Systematics:
     ParameterValues:
       Generated: 1.0
       PreFitValue: 1.0
-    StepScale:
-      MCMC: 0.3
+    StepScale: 0.3
     Type: Norm

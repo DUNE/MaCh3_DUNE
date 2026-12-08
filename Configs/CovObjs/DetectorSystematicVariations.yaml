@@ -13,6 +13,5 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Functional

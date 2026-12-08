@@ -8,6 +8,7 @@ Systematics:
     Names:
       FancyName: sin2th_12
       ParameterName: sin2th_12
+    NuOscName: sin2_th12
 
 
     SampleNames: ["FD_*", "ATM"]
@@ -18,8 +19,7 @@ Systematics:
     ParameterValues:
       Generated: 0.307
       PreFitValue: 0.307
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 
@@ -27,6 +27,7 @@ Systematics:
     Names:
       FancyName: sin2th_23
       ParameterName: sin2th_23
+    NuOscName: sin2_th23
 
 
     SampleNames: ["FD_*", "ATM"]
@@ -41,8 +42,7 @@ Systematics:
     ParameterValues:
       Generated: 0.546
       PreFitValue: 0.546
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 
@@ -50,6 +50,7 @@ Systematics:
     Names:
       FancyName: sin2th_13
       ParameterName: sin2th_13
+    NuOscName: sin2_th13
 
 
     SampleNames: ["FD_*", "ATM"]
@@ -61,8 +62,7 @@ Systematics:
       Generated: 0.0220
       PreFitValue: 0.0220
     # If trained with non-flat prior, change to the order of 1.0
-    StepScale:
-      MCMC: 20.0
+    StepScale: 20.0
     Type: Oscillation
 
 
@@ -70,6 +70,7 @@ Systematics:
     Names:
       FancyName: delm2_12
       ParameterName: delm2_12
+    NuOscName: dm2_12
 
 
     SampleNames: ["FD_*", "ATM"]
@@ -80,8 +81,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0000753
       PreFitValue: 0.0000753
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 
@@ -89,6 +89,7 @@ Systematics:
     Names:
       FancyName: delm2_23
       ParameterName: delm2_23
+    NuOscName: dm2_23
 
 
     SampleNames: ["FD_*", "ATM"]
@@ -101,8 +102,7 @@ Systematics:
     ParameterValues:
       Generated: 0.002536
       PreFitValue: 0.002536
-    StepScale:
-      MCMC: 5.0
+    StepScale: 5.0
     Type: Oscillation
 
 
@@ -110,6 +110,7 @@ Systematics:
     Names:
       FancyName: delta_cp
       ParameterName: delta_cp
+    NuOscName: delta_cp
 
 
     SampleNames: ["FD_*", "ATM"]
@@ -123,8 +124,7 @@ Systematics:
     ParameterValues:
       Generated: -1.601
       PreFitValue: -1.601
-    StepScale:
-      MCMC: 0.05
+    StepScale: 0.05
     Type: Oscillation
 
 
@@ -132,6 +132,7 @@ Systematics:
     Names:
       FancyName: ProdH
       ParameterName: ProdH
+    NuOscName: production_height
 
 
     SampleNames: ["FD_*", "ATM"]
@@ -142,8 +143,7 @@ Systematics:
     ParameterValues:
       Generated: 25
       PreFitValue: 25
-    StepScale:
-      MCMC: 5.0
+    StepScale: 5.0
     Type: Oscillation
 
 ############# Earth Model Systematics #############
@@ -154,6 +154,7 @@ Systematics:
     Names:
       FancyName: r_1
       ParameterName: r_1
+    NuOscName: r_0
     DetID: ["FD", "ATM"]
     Error: 61.075
     FlatPrior: false
@@ -162,8 +163,7 @@ Systematics:
     ParameterValues:
       Generated: 1221.50
       PreFitValue: 1221.50
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
     Correlations:
     - r_1: 1.00000
@@ -180,6 +180,7 @@ Systematics:
     Names:
       FancyName: r_2
       ParameterName: r_2
+    NuOscName: r_1
     DetID: ["FD", "ATM"]
     Error: 112.925
     FlatPrior: false
@@ -188,8 +189,7 @@ Systematics:
     ParameterValues:
       Generated: 3480.00
       PreFitValue: 3480.00
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
     Correlations:
     - r_1: 0.00103
@@ -206,6 +206,7 @@ Systematics:
     Names:
       FancyName: r_3
       ParameterName: r_3
+    NuOscName: r_2
     DetID: ["FD", "ATM"]
     Error: 111.050
     FlatPrior: false
@@ -214,8 +215,7 @@ Systematics:
     ParameterValues:
       Generated: 5701.00
       PreFitValue: 5701.00
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
     Correlations:
     - r_1: 0.00024
@@ -232,6 +232,7 @@ Systematics:
     Names:
       FancyName: r_4
       ParameterName: r_4
+    NuOscName: r_3
     DetID: ["FD", "ATM"]
     Error: 3.000
     FlatPrior: false
@@ -240,8 +241,7 @@ Systematics:
     ParameterValues:
       Generated: 6371.00
       PreFitValue: 6371.00
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
     Correlations:
     - r_1: -0.00180
@@ -258,6 +258,7 @@ Systematics:
     Names:
       FancyName: w_1
       ParameterName: w_1
+    NuOscName: w_0
     DetID: ["FD", "ATM"]
     Error: 0.100
     FlatPrior: false
@@ -266,8 +267,7 @@ Systematics:
     ParameterValues:
       Generated: 1.00
       PreFitValue: 1.00
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
     Correlations:
     - r_1: -0.00075
@@ -284,6 +284,7 @@ Systematics:
     Names:
       FancyName: w_2
       ParameterName: w_2
+    NuOscName: w_1
     DetID: ["FD", "ATM"]
     Error: 0.100
     FlatPrior: false
@@ -292,8 +293,7 @@ Systematics:
     ParameterValues:
       Generated: 1.00
       PreFitValue: 1.00
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
     Correlations:
     - r_1: -0.00953
@@ -310,6 +310,7 @@ Systematics:
     Names:
       FancyName: w_3
       ParameterName: w_3
+    NuOscName: w_2
     DetID: ["FD", "ATM"]
     Error: 0.100
     FlatPrior: false
@@ -318,8 +319,7 @@ Systematics:
     ParameterValues:
       Generated: 1.00
       PreFitValue: 1.00
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
     Correlations:
     - r_1: -0.00032
@@ -336,6 +336,7 @@ Systematics:
     Names:
       FancyName: w_4
       ParameterName: w_4
+    NuOscName: w_3
     DetID: ["FD", "ATM"]
     Error: 0.100
     FlatPrior: false
@@ -344,8 +345,7 @@ Systematics:
     ParameterValues:
       Generated: 1.00
       PreFitValue: 1.00
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
     Correlations:
     - r_1: 0.00162
@@ -361,6 +361,7 @@ Systematics:
     Names:
       FancyName: elecdensity_1
       ParameterName: elecdensity_1
+    NuOscName: y_0
     DetID: ["ATM"]
     Error: 0.028
     FlatPrior: false
@@ -369,14 +370,14 @@ Systematics:
     ParameterValues:
       Generated: 0.468
       PreFitValue: 0.468
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 - Systematic:
     Names:
       FancyName: elecdensity_2
       ParameterName: elecdensity_2
+    NuOscName: y_1
     DetID: ["ATM"]
     Error: 0.028
     FlatPrior: false
@@ -385,14 +386,14 @@ Systematics:
     ParameterValues:
       Generated: 0.468
       PreFitValue: 0.468
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 - Systematic:
     Names:
       FancyName: elecdensity_3
       ParameterName: elecdensity_3
+    NuOscName: y_2
     DetID: ["ATM"]
     Error: 0.028
     FlatPrior: true
@@ -401,14 +402,14 @@ Systematics:
     ParameterValues:
       Generated: 0.496
       PreFitValue: 0.496
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation
 
 - Systematic:
     Names:
       FancyName: elecdensity_4
       ParameterName: elecdensity_4
+    NuOscName: y_3
     DetID: ["ATM"]
     Error: 0.028
     FlatPrior: true
@@ -417,6 +418,5 @@ Systematics:
     ParameterValues:
       Generated: 0.496
       PreFitValue: 0.496
-    StepScale:
-      MCMC: 1.0
+    StepScale: 1.0
     Type: Oscillation

@@ -16,8 +16,7 @@ Systematics:
     SplineInformation:
       Mode: [0]
       SplineName: maqe
-    StepScale:
-      MCMC: 0.4
+    StepScale: 0.4
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -37,8 +36,7 @@ Systematics:
       Mode:
       - 0
       SplineName: vecffqeshape
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -58,8 +56,7 @@ Systematics:
       Mode:
       - 0
       SplineName: pauli
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -79,8 +76,7 @@ Systematics:
       Mode:
       - 3
       SplineName: mares
-    StepScale:
-      MCMC: 0.4
+    StepScale: 0.4
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -100,8 +96,7 @@ Systematics:
       Mode:
       - 3
       SplineName: mvres
-    StepScale:
-      MCMC: 0.4
+    StepScale: 0.4
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -121,8 +116,7 @@ Systematics:
       Mode:
       - 16
       SplineName: mancres
-    StepScale:
-      MCMC: 0.4
+    StepScale: 0.4
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -142,8 +136,7 @@ Systematics:
       Mode:
       - 16
       SplineName: mvncres
-    StepScale:
-      MCMC: 0.8
+    StepScale: 0.8
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -164,8 +157,7 @@ Systematics:
       - 3
       - 16
       SplineName: thetadelta
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -186,8 +178,7 @@ Systematics:
       - 2
       - 15
       SplineName: ahtby
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -208,8 +199,7 @@ Systematics:
       - 2
       - 15
       SplineName: bhtby
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -230,8 +220,7 @@ Systematics:
       - 2
       - 15
       SplineName: cv1uby
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -252,8 +241,7 @@ Systematics:
       - 2
       - 15
       SplineName: cv2uby
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -276,8 +264,7 @@ Systematics:
       - 15
       - 16
       SplineName: frcexpi
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -300,8 +287,7 @@ Systematics:
       - 15
       - 16
       SplineName: frelaspi
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -324,8 +310,7 @@ Systematics:
       - 15
       - 16
       SplineName: frinelpi
-    StepScale:
-      MCMC: 0.7
+    StepScale: 0.7
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -348,8 +333,7 @@ Systematics:
       - 15
       - 16
       SplineName: frabspi
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -372,8 +356,7 @@ Systematics:
       - 15
       - 16
       SplineName: frpiprodpi
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -398,8 +381,7 @@ Systematics:
       - 15
       - 16
       SplineName: frcexn
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -424,8 +406,7 @@ Systematics:
       - 15
       - 16
       SplineName: frelasn
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -450,8 +431,7 @@ Systematics:
       - 15
       - 16
       SplineName: frineln
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -476,8 +456,7 @@ Systematics:
       - 15
       - 16
       SplineName: frabsn
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -502,8 +481,7 @@ Systematics:
       - 15
       - 16
       SplineName: frpiprodn
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -524,8 +502,7 @@ Systematics:
       - 9
       - 22
       SplineName: e2anu
-    StepScale:
-      MCMC: 0.5
+    StepScale: 0.5
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -546,8 +523,7 @@ Systematics:
       - 9
       - 22
       SplineName: e2bnu
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -568,8 +544,7 @@ Systematics:
       - 9
       - 22
       SplineName: e2anubar
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -590,8 +565,7 @@ Systematics:
       - 9
       - 22
       SplineName: e2bnubar
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -612,8 +586,7 @@ Systematics:
       - 9
       - 22
       SplineName: c12nu
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -634,8 +607,7 @@ Systematics:
       - 9
       - 22
       SplineName: c12nubar
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -655,8 +627,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nuncc2
-    StepScale:
-      MCMC: 0.5
+    StepScale: 0.5
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -676,8 +647,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nuncc3
-    StepScale:
-      MCMC: 0.3
+    StepScale: 0.3
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -697,8 +667,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nupcc2
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -718,8 +687,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nupcc3
-    StepScale:
-      MCMC: 0.4
+    StepScale: 0.4
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -739,8 +707,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nunpcc1
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -760,8 +727,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nunnc1
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -781,8 +747,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nunnc2
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -802,8 +767,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nunnc3
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -823,8 +787,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nupnc1
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -844,8 +807,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nupnc2
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -865,8 +827,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nupnc3
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -886,8 +847,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarncc1
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -907,8 +867,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarncc2
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -928,8 +887,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarncc3
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -949,8 +907,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarpcc1
-    StepScale:
-      MCMC: 0.4
+    StepScale: 0.4
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -970,8 +927,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarpcc2
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -991,8 +947,7 @@ Systematics:
       Mode:
       - 2
       SplineName: nubarpcc3
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1012,8 +967,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarnnc1
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1033,8 +987,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarnnc2
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1054,8 +1007,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarnnc3
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1075,8 +1027,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarpnc1
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1096,8 +1047,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarpnc2
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1117,8 +1067,7 @@ Systematics:
       Mode:
       - 15
       SplineName: nubarpnc3
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1138,8 +1087,7 @@ Systematics:
       Mode:
       - 0
       SplineName: berpaa
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1159,8 +1107,7 @@ Systematics:
       Mode:
       - 0
       SplineName: berpab
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1180,8 +1127,7 @@ Systematics:
       Mode:
       - 0
       SplineName: berpad
-    StepScale:
-      MCMC: 0.6
+    StepScale: 0.6
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1200,8 +1146,7 @@ Systematics:
     SplineInformation:
       Mode: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
       SplineName: nuexsec
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Spline
     ParameterGroup: Xsec
 - Systematic:
@@ -1220,7 +1165,6 @@ Systematics:
     SplineInformation:
       Mode: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
       SplineName: nuemuxsec
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Spline
     ParameterGroup: Xsec

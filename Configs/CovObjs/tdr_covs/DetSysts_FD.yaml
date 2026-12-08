@@ -20,8 +20,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 8.0
+    StepScale: 8.0
     Type: Functional
 
 - Systematic:
@@ -47,8 +46,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 8.0
+    StepScale: 8.0
     Type: Functional
 
 - Systematic:
@@ -68,8 +66,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 16.0
+    StepScale: 16.0
     Type: Functional
 
 - Systematic:
@@ -91,8 +88,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 16.0
+    StepScale: 16.0
     Type: Functional
 
 - Systematic:
@@ -112,8 +108,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 18.0
+    StepScale: 18.0
     Type: Functional
 
 - Systematic:
@@ -135,8 +130,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 18.0
+    StepScale: 18.0
     Type: Functional
 
 ##### Particle specific energy uncertainties #####
@@ -155,8 +149,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 18.0
+    StepScale: 18.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_*"]
@@ -172,8 +165,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 20.0
+    StepScale: 20.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_*"]
@@ -189,8 +181,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 7.0
+    StepScale: 7.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_FHC_numu", "BeamFD_RHC_numu"]
@@ -208,8 +199,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 15.0
+    StepScale: 15.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_FHC_numu", "BeamFD_RHC_numu"]
@@ -227,8 +217,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 20.0
+    StepScale: 20.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_FHC_numu", "BeamFD_RHC_numu"]
@@ -246,8 +235,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 20.0
+    StepScale: 20.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_*"]
@@ -263,8 +251,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 6.0
+    StepScale: 6.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_*"]
@@ -280,8 +267,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 12.0
+    StepScale: 12.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_*"]
@@ -297,8 +283,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 10.0
+    StepScale: 10.0
     Type: Functional
 - Systematic:
     Correlations:
@@ -317,8 +302,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 30.0
+    StepScale: 30.0
     Type: Functional
 - Systematic:
     Correlations:
@@ -339,8 +323,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 30.0
+    StepScale: 30.0
     Type: Functional
 - Systematic:
     Correlations:
@@ -359,8 +342,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 20.0
+    StepScale: 20.0
     Type: Functional
 - Systematic:
     Correlations:
@@ -381,8 +363,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 20.0
+    StepScale: 20.0
     Type: Functional
 - Systematic:
     Correlations:
@@ -401,8 +382,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 20.0
+    StepScale: 20.0
     Type: Functional
 - Systematic:
     Correlations:
@@ -423,8 +403,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 20.0
+    StepScale: 20.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_*"]
@@ -440,8 +419,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 20.0
+    StepScale: 20.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_FHC_numu", "BeamFD_RHC_numu"]
@@ -459,8 +437,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 9.0
+    StepScale: 9.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_*"]
@@ -476,8 +453,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 17.0
+    StepScale: 17.0
     Type: Functional
 - Systematic:
     Correlations:
@@ -496,8 +472,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 22.0
+    StepScale: 22.0
     Type: Functional
 - Systematic:
     Correlations:
@@ -518,8 +493,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 22.0
+    StepScale: 22.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_FHC_numu", "BeamFD_RHC_numu"]
@@ -535,8 +509,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 8.0
+    StepScale: 8.0
     Type: Functional
 - Systematic:
     SampleNames: ["BeamFD_FHC_nue", "BeamFD_RHC_nue"]
@@ -552,8 +525,7 @@ Systematics:
     ParameterValues:
       Generated: 0.0
       PreFitValue: 0.0
-    StepScale:
-      MCMC: 8.0
+    StepScale: 8.0
     Type: Functional
 
 ##### FD Fiducial Volume uncertainties #####
@@ -575,8 +547,7 @@ Systematics:
     ParameterValues:
       Generated: 1.0
       PreFitValue: 1.0
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Norm
 - Systematic:
     Correlations:
@@ -595,6 +566,5 @@ Systematics:
     ParameterValues:
       Generated: 1.0
       PreFitValue: 1.0
-    StepScale:
-      MCMC: 0.1
+    StepScale: 0.1
     Type: Norm
