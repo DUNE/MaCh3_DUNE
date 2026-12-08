@@ -109,6 +109,16 @@ void SampleHandlerAtm::Init() {
 
   //=============================================================  
   //DB Input file containing the detector systematic spectra ratios, with the expectation that HistogramTitle is formatted as SYSTEMATICNAME_SAMPLENAME
+
+  //DB Figure out whether we have detector systematics configured -- required that any Detector Systematic parameter's group is "DetectorSystematic"
+  int NParams = ParHandler->GetNParameters();
+  for (int iParam=0;iParam<NParams;iParam++) {
+    if (ParHandler->IsParFromGroup(iParam,"DetectorSystematic")) {
+      std::string ParamName = ParHandler->GetParFancyName(iParam);
+      DetectorSystematicParameterNames.push_back(ParamName);
+    }
+  }
+  
   if (SampleManager->raw()["InputFiles"]["DetectorSystematicsFileName"]) {
     fDetectorSystematicsFileName = Get<std::string>(SampleManager->raw()["InputFiles"]["DetectorSystematicsFileName"],__FILE__,__LINE__);
     std::string DetectorSystematicsFileMD5Sum = Get<std::string>(SampleManager->raw()["InputFiles"]["DetectorSystematicsFileMD5Sum"],__FILE__,__LINE__);
@@ -126,8 +136,19 @@ void SampleHandlerAtm::Init() {
       throw MaCh3Exception(__FILE__, __LINE__);
     }
 
+    //DB We should probably skip any systematics which aren't defined in the detector systematic parameter config to avoid confusing printout
     for (const auto& item : DetectorSystematicManager) {
       std::string Key = item.first.as<std::string>();
+
+      bool IsDefinedSystematic = false;
+      for (size_t iParam=0;iParam<DetectorSystematicParameterNames.size();iParam++) {
+	if (Key == DetectorSystematicParameterNames[iParam]) {
+	  IsDefinedSystematic = true;
+	  break;
+	}
+      }
+      if (!IsDefinedSystematic) continue;
+      
       std::vector<int> KinematicParIndices;
       for (const auto& dimension : item.second) {
 	std::string Dimension = dimension.as<std::string>();
@@ -143,9 +164,39 @@ void SampleHandlerAtm::Init() {
       }
       MACH3LOG_INFO("Detector systematic {} configured with the following dimensions: {}",key,tmpString);
     }
+
+    //CD Read the expected number of templates per detector systematic parameter
+    YAML::Node const& DetectorSystematicTemplateManager = (SampleManager->raw()["InputFiles"]["DetectorSystematicsDoubleTemplate"]);
+    if (!DetectorSystematicTemplateManager) {
+      MACH3LOG_ERROR("[\"InputFiles\"][\"DetectorSystematicsDoubleTemplate\"] not provided in Sample Config");
+      throw MaCh3Exception(__FILE__, __LINE__);
+    }
+
+    for (const auto& item : DetectorSystematicTemplateManager) {
+      std::string Key = item.first.as<std::string>();
+
+      bool IsDefinedSystematic = false;
+      for (size_t iParam=0;iParam<DetectorSystematicParameterNames.size();iParam++) {
+        if (Key == DetectorSystematicParameterNames[iParam]) {
+          IsDefinedSystematic = true;
+          break;
+        }
+      }
+      if (!IsDefinedSystematic) continue;
+      
+      bool doubleTemplate = item.second.as<bool>();
+      DetectorSystematicTemplateMap[Key] = doubleTemplate;
+    }
+    for (const auto& [key, values] :  DetectorSystematicTemplateMap){
+      if (!values) {
+        MACH3LOG_WARN("Detector systematic {} will use one single template. Is this intentional???",key);
+      }
+    }
+
   } else {
     fDetectorSystematicsFileName = "";
   }
+
 
   //=============================================================
   if (SampleManager->raw()["InputFiles"]["HONDAFluxUncerSplineFileName"]) {
@@ -253,7 +304,8 @@ void SampleHandlerAtm::RegisterFunctionalParameters() {
       
       for (size_t iSyst=0;iSyst<ParVals.size();iSyst++) {
 	//DB The minus accounts for the fact we only want the "difference" in ratio
-	Event.TotalDetectorSystematicWeight *= 1.0 + ParVals[iSyst]*(Event.DetectorSystematicRatios[iSyst] - 1.0);
+	if (ParVals[iSyst]>0) Event.TotalDetectorSystematicWeight *= 1.0 + ParVals[iSyst]*(Event.DetectorSystematicRatiosPlus[iSyst] - 1.0);
+	else Event.TotalDetectorSystematicWeight *= 1.0 - ParVals[iSyst]*(Event.DetectorSystematicRatiosMinus[iSyst] - 1.0); //CD Switch sign before ParVals because the Minus template corresponds to -1sigma
       }
     });
   }
@@ -594,17 +646,18 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
   }
   
   //DB Figure out whether we have detector systematics configured -- required that any Detector Systematic parameter's group is "DetectorSystematic"
-  int NParams = ParHandler->GetNParameters();
-  for (int iParam=0;iParam<NParams;iParam++) {
-    if (ParHandler->IsParFromGroup(iParam,"DetectorSystematic")) {
-      std::string ParamName = ParHandler->GetParFancyName(iParam);
-      DetectorSystematicParameterNames.push_back(ParamName);
-
-      //DB Check that the dimensions for this parameter are in the configured map
-      if (DetectorSystematicDimensionMap.count(ParamName) == 0) {
-	MACH3LOG_ERROR("Detector Systematic Parameter {} has no configuration to determine what the dimensions of the ratio spectra are binned in",ParamName);
-	throw MaCh3Exception(__FILE__, __LINE__);
-      }
+  for (size_t iParam=0;iParam<DetectorSystematicParameterNames.size();iParam++) {
+    std::string ParamName = DetectorSystematicParameterNames[iParam];
+    
+    //DB Check that the dimensions for this parameter are in the configured map
+    if (DetectorSystematicDimensionMap.count(ParamName) == 0) {
+      MACH3LOG_ERROR("Detector Systematic Parameter {} has no configuration to determine what the dimensions of the ratio spectra are binned in",ParamName);
+      throw MaCh3Exception(__FILE__, __LINE__);
+    }
+    //CD Check that the number of templates for this parameter are in the configured map
+    if (DetectorSystematicTemplateMap.count(ParamName) == 0) {
+      MACH3LOG_ERROR("Detector Systematic Parameter {} has no configuration to determine how many templates to load",ParamName);
+      throw MaCh3Exception(__FILE__, __LINE__);
     }
   }
 
@@ -630,23 +683,56 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
   }
 
   //DB Load histograms with title SystematicName_SampleName into vector indexed [Systematic][Sample]
-  std::vector<std::vector<TH1*>> RatioHistograms;
-  RatioHistograms.resize(DetectorSystematicParameterNames.size());
-  for (size_t iRatioHist=0;iRatioHist<RatioHistograms.size();iRatioHist++) {
-    RatioHistograms[iRatioHist].resize(SampleDetails.size());
+  std::vector<std::vector<TH1*>> RatioHistogramsPlus;
+  RatioHistogramsPlus.resize(DetectorSystematicParameterNames.size());
+  for (size_t iRatioHist=0;iRatioHist<RatioHistogramsPlus.size();iRatioHist++) {
+    RatioHistogramsPlus[iRatioHist].resize(SampleDetails.size());
+  }
+  std::vector<std::vector<TH1*>> RatioHistogramsMinus;
+  RatioHistogramsMinus.resize(DetectorSystematicParameterNames.size());
+  for (size_t iRatioHist=0;iRatioHist<RatioHistogramsMinus.size();iRatioHist++) {
+    RatioHistogramsMinus[iRatioHist].resize(SampleDetails.size());
   }
 
   //DB Push the histograms into the vector
+  //   First search for the "normal" histogram (i.e. not suffix) or the "positive variation" histogram (suffixed with "_positive". One of these two must exist
+  //   Then check if the negative variation histogram (suffixed with "_negative" exists). If it doesn't fill it with the negative of the positive histogram
   for (size_t iParam=0;iParam<DetectorSystematicParameterNames.size();iParam++) {
+    std::string paramName = DetectorSystematicParameterNames[iParam];
+    bool useDoubleTemplates = DetectorSystematicTemplateMap.at(paramName);
+    
     for (size_t iSample=0;iSample<SampleDetails.size();iSample++) {
       std::string ExpectedHistogramName = DetectorSystematicParameterNames[iParam]+"_"+SampleDetails[iSample].SampleTitle;
-      TH1* Histogram = DetectorSystematicsFile->Get<TH1>(ExpectedHistogramName.c_str());
-      if (!Histogram) {
-	MACH3LOG_ERROR("Did not find histogram: {} in file: {}",ExpectedHistogramName,fDetectorSystematicsFileName);
-	DetectorSystematicsFile->ls();
-	throw MaCh3Exception(__FILE__, __LINE__);
+      std::string ExpectedHistogramNamePos = DetectorSystematicParameterNames[iParam]+"_"+SampleDetails[iSample].SampleTitle+"_positive";
+      std::string ExpectedHistogramNameNeg = DetectorSystematicParameterNames[iParam]+"_"+SampleDetails[iSample].SampleTitle+"_negative";
+
+      TH1* Histogram = DetectorSystematicsFile->Get<TH1>(ExpectedHistogramName.c_str()); 
+      TH1* HistogramPos = DetectorSystematicsFile->Get<TH1>(ExpectedHistogramNamePos.c_str());
+
+      if (!HistogramPos && !Histogram) {
+        MACH3LOG_ERROR("Did not find histogram: {} nor {} in file: {}",ExpectedHistogramName,ExpectedHistogramNamePos,fDetectorSystematicsFileName);
+        DetectorSystematicsFile->ls();
+        throw MaCh3Exception(__FILE__, __LINE__);
       }
-      RatioHistograms[iParam][iSample] = Histogram;
+      
+      if (!HistogramPos) {
+	RatioHistogramsPlus[iParam][iSample] = Histogram;
+      } else {
+	RatioHistogramsPlus[iParam][iSample] = HistogramPos;
+      }
+      
+      TH1* HistogramNeg = DetectorSystematicsFile->Get<TH1>(ExpectedHistogramNameNeg.c_str());
+      if (!HistogramNeg && useDoubleTemplates) {
+        MACH3LOG_ERROR("Did not find histogram: {} in file: {}",ExpectedHistogramNameNeg,fDetectorSystematicsFileName);
+        DetectorSystematicsFile->ls();
+        throw MaCh3Exception(__FILE__, __LINE__);
+      }
+      
+      if (useDoubleTemplates) {
+	RatioHistogramsMinus[iParam][iSample] = HistogramNeg;
+      } else {
+	RatioHistogramsMinus[iParam][iSample] = RatioHistogramsPlus[iParam][iSample];
+      }
     }
   }
 
@@ -655,10 +741,23 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
     int SampIndex = dunemcSamples[iEvent].SampleIndex;
 
     //DB Save each systematics ratio factor
-    dunemcSamples[iEvent].DetectorSystematicRatios.resize(DetectorSystematicParameterNames.size());
+    dunemcSamples[iEvent].DetectorSystematicRatiosPlus.resize(DetectorSystematicParameterNames.size());
+    dunemcSamples[iEvent].DetectorSystematicRatiosMinus.resize(DetectorSystematicParameterNames.size());
+    
     for (size_t iSyst=0;iSyst<DetectorSystematicParameterNames.size();iSyst++) {
-      TH1* Histogram = RatioHistograms[iSyst][SampIndex];
-      int HistogramBinIndex = -1;
+      std::string paramName = DetectorSystematicParameterNames[iSyst];
+      bool useDoubleTemplates = DetectorSystematicTemplateMap.at(paramName);
+
+      TH1* HistogramPlus = RatioHistogramsPlus[iSyst][SampIndex];  //+1sigma variations
+      TH1* HistogramMinus = RatioHistogramsMinus[iSyst][SampIndex]; //-1 sigma variations
+
+      if (HistogramPlus->GetDimension()!=HistogramMinus->GetDimension()){
+          MACH3LOG_ERROR("Positive and negative variations of detector systematics do not have the same number of dimensions!");
+	  throw MaCh3Exception(__FILE__, __LINE__);
+      }
+
+      int HistogramBinIndexPlus = -1;
+      int HistogramBinIndexMinus = -1;
 
       //DB Check how many dimensions were configured
       std::vector<int> ConfiguredDimensions = DetectorSystematicDimensionMap.at(DetectorSystematicParameterNames[iSyst]);
@@ -668,34 +767,50 @@ void SampleHandlerAtm::SetupDetectorSystematicRatios() {
       //   Assumes that 1D is reconstructed neutrino energy
       //   Assumes that 2D is reconstructed neutrino energy and direction
       //   Assumes that 3D is reconstructed hadronic energy, leptonic energy, and direction      
-      if (Histogram->GetDimension() == 1) {
+      if (HistogramPlus->GetDimension() == 1) {
 	if (nConfiguredDimensions != 1) {
 	  MACH3LOG_ERROR("Misconfigured Detector Systematics Parameter {} - Config has given {} dimension for the spectra histogram, whereas the histogram itself has 1 dimension",DetectorSystematicParameterNames[iSyst],nConfiguredDimensions);
 	  throw MaCh3Exception(__FILE__, __LINE__);
 	}
-	HistogramBinIndex = Histogram->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)));
-      } else if (Histogram->GetDimension() == 2) {
+	
+	HistogramBinIndexPlus = HistogramPlus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)));
+	HistogramBinIndexMinus = HistogramMinus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)));
+	
+      } else if (HistogramPlus->GetDimension() == 2) {
 	if (nConfiguredDimensions != 2) {
           MACH3LOG_ERROR("Misconfigured Detector Systematics Parameter {} - Config has given {} dimension for the spectra histogram, whereas the histogram itself has 2 dimensions",DetectorSystematicParameterNames[iSyst],nConfiguredDimensions);
           throw MaCh3Exception(__FILE__, __LINE__);
 	}
-	TH2* Histogram2D = static_cast<TH2*>(Histogram);
-	HistogramBinIndex = Histogram2D->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)));
-      } else if (Histogram->GetDimension() == 3) {
+
+	TH2* Histogram2DPlus = static_cast<TH2*>(HistogramPlus);
+	TH2* Histogram2DMinus = static_cast<TH2*>(HistogramMinus);
+	
+	HistogramBinIndexPlus = Histogram2DPlus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)));
+        HistogramBinIndexMinus = Histogram2DMinus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)));
+	
+      } else if (HistogramPlus->GetDimension() == 3) {
 	if (nConfiguredDimensions != 3) {
           MACH3LOG_ERROR("Misconfigured Detector Systematics Parameter {} - Config has given {} dimension for the spectra histogram, whereas the histogram itself has 3 dimensions",DetectorSystematicParameterNames[iSyst],nConfiguredDimensions);
           throw MaCh3Exception(__FILE__, __LINE__);
 	}
-	TH3* Histogram3D = static_cast<TH3*>(Histogram);
-	HistogramBinIndex = Histogram3D->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[2],static_cast<int>(iEvent)));
+
+	TH3* Histogram3DPlus = static_cast<TH3*>(HistogramPlus);
+	TH3* Histogram3DMinus = static_cast<TH3*>(HistogramMinus);
+	
+	HistogramBinIndexPlus = Histogram3DPlus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[2],static_cast<int>(iEvent)));
+        HistogramBinIndexMinus = Histogram3DMinus->FindBin(*GetPointerToKinematicParameter(ConfiguredDimensions[0],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[1],static_cast<int>(iEvent)),*GetPointerToKinematicParameter(ConfiguredDimensions[2],static_cast<int>(iEvent)));
+	
       } else {
 	MACH3LOG_ERROR("Found detector systematic ratio histogram which has more than 3 dimensions");
 	throw MaCh3Exception(__FILE__, __LINE__);
       }
 
       //DB Could probably do something smarter than just using ROOT histogram bin finding
-      double Weight = RatioHistograms[iSyst][SampIndex]->GetBinContent(HistogramBinIndex);
-      dunemcSamples[iEvent].DetectorSystematicRatios[iSyst] = Weight;
+      double WeightPlus = RatioHistogramsPlus[iSyst][SampIndex]->GetBinContent(HistogramBinIndexPlus);
+      dunemcSamples[iEvent].DetectorSystematicRatiosPlus[iSyst] = WeightPlus;
+      double WeightMinus = RatioHistogramsMinus[iSyst][SampIndex]->GetBinContent(HistogramBinIndexMinus);
+      if (!useDoubleTemplates) WeightMinus = 2 - WeightPlus; //then build the -1sigma weight symmetric to the +1sigma weight
+      dunemcSamples[iEvent].DetectorSystematicRatiosMinus[iSyst] = WeightMinus;
     }
   }
   
