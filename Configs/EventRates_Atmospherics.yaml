@@ -46,7 +46,7 @@ EventRates:
 #=============================================================================
 
 PlotSliceHistograms:
-  InputHistogramFileName: "DuneEventRates_Y.root"
+  InputHistogramFileName: "DuneEventRates.root"
   SliceAxis: 2
   LogX: false
   LogY: true
