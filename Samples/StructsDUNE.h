@@ -63,8 +63,10 @@ struct dunemc_atm : public dunemc_base { // Store variables used by SampleHandle
   std::vector<double> DetectorSystematicRatiosMinus;
 
   double TotalAtmFluxSystematicWeight;
-  std::vector<double> AtmFluxSystFactors;
-  std::vector<const M3::float_t*> AtmFluxSystParVals;  
+  double AtmFluxSystFactor;
+  const M3::float_t* AtmFluxSystParVal;
+
+  std::vector<const double*> atmflux_w_pointers;
 };
 
 struct dunemc_beamfd : public dunemc_base { // Store variables used by SampleHandlerBeamFD

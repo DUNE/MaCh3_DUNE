@@ -4,6 +4,8 @@
 #include "Splines/SplineHandlerFactoryDUNE.h"
 #include "Samples/SampleHandlerBase.h"
 
+#include "SetHandler/SetHandler.h"
+
 #include "StructsDUNE.h"
 /// @brief Base class for handling atmospheric samples
 class SampleHandlerAtm : virtual public SampleHandlerBase
@@ -76,6 +78,7 @@ protected:
   void CleanMemoryBeforeFit() override {};
 
   void RegisterFunctionalParameters();
+  void PrepFunctionalParameters();
   
   //DB functions which could be initialised to do something which is non-trivial
   
@@ -175,9 +178,12 @@ protected:
   std::unordered_map<std::string,bool> DetectorSystematicTemplateMap;
 
   void SetupAtmFluxSplineSystematics();
+  std::vector<std::string> AtmFluxSystematicParameterNames;
   std::string fHONDAFluxUncerSplineFileName;
   double fHONDAFluxUncerSeparationValue;
-  std::vector<std::string> AtmFluxParameterNames;  
+
+  SetHandler* AtmFluxShapeSplines;
+  YAML::Node AtmFluxShapeSystNode;  
   
   /// Enum defining CAF->Eigen transformation
   enum Variables{neutrinoenergy_reco,hadronicenergy_reco,leptonicenergy_reco,inelasticity_reco,coszenith_reco,SampleIndex,neutrinoflavour_interacting,neutrinoflavour_generated,OscChannelIndex,mode,IsCC,Target,neutrinoenergy_true,coszenith_true,weights_flux,MinDistToWall,eventID,nVariables};
