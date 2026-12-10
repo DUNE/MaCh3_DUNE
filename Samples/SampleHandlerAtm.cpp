@@ -19,6 +19,11 @@
 #include "TH2.h"
 #include "TH3.h"
 
+#include "TSpline.h"
+#include "TH2D.h"
+#include <algorithm>
+#include <cmath>
+
 #pragma GCC diagnostic pop
 
 SampleHandlerAtm::SampleHandlerAtm(std::string mc_version_, ParameterHandlerGeneric* xsec_cov_, const std::shared_ptr<OscillationHandler>&  Oscillator_) : SampleHandlerBase(mc_version_, xsec_cov_, Oscillator_) {
@@ -325,7 +330,10 @@ void SampleHandlerAtm::RegisterFunctionalParameters() {
   
   if (AtmFluxSystematicParameterNames.size()!=0) {
     RegisterIndividualFunctionalParameter(dunemcSamples, AtmFluxSystematicParameterNames, [](std::vector<double> const &, dunemc_atm &Event) {      
-      Event.TotalAtmFluxSystematicWeight = 1.0 + *Event.AtmFluxSystParVal * (Event.AtmFluxSystFactor - 1.0);
+      // Honda envelope: linear 1 + p*delta, smooth exponential tail below alpha so the weight never goes negative
+      const double wLin = 1.0 + *Event.AtmFluxSystParVal * Event.AtmFluxSystFactor;
+      constexpr double alpha = 0.01;
+      Event.TotalAtmFluxSystematicWeight = (wLin >= alpha) ? wLin : alpha * std::exp(wLin / alpha - 1.0);
 
       for (size_t iWeight=0;iWeight<Event.atmflux_w_pointers.size();iWeight++) {
 	Event.TotalAtmFluxSystematicWeight *= *(Event.atmflux_w_pointers[iWeight]);
