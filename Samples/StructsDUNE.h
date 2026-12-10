@@ -67,6 +67,11 @@ struct dunemc_atm : public dunemc_base { // Store variables used by SampleHandle
   const M3::float_t* AtmFluxSystParVal;
 
   std::vector<const double*> atmflux_w_pointers;
+
+  double atmflux_r = 1.0; // Honda (numu + numubar) / (nue + nuebar) in this event's (E, cosZ) bin -- Amanda
+  double atmflux_s = 1.0; // Honda nu / nubar for this event's flavor in its bin -- Amanda
+  bool atmflux_isMu = false; // Original flavor in numu(bar) -- Amanda
+  bool atmflux_isNu = true; // Neutrino (true) or antineutrino (false) -- Amanda
 };
 
 struct dunemc_beamfd : public dunemc_base { // Store variables used by SampleHandlerBeamFD
