@@ -400,6 +400,7 @@ int SampleHandlerAtm::SetupExperimentMC() {
 #endif
   
     int nTreeEntries = static_cast<int>(cafTree->GetEntries());
+    //nTreeEntries /= 4;
     dunemcSamples.reserve(2 * nTreeEntries);    
     //================================================================================================
     //DB Read in the CAF file information
