@@ -155,7 +155,7 @@ Systematics:
       FancyName: r_0
       ParameterName: r_0
     NuOscName: r_0
-    DetID: ["FD", "ATM"]
+    SampleNames: ["ATM"]
     Error: 61.075
     FlatPrior: false
     ParameterBounds: [0, 9999]
@@ -181,7 +181,7 @@ Systematics:
       FancyName: r_1
       ParameterName: r_1
     NuOscName: r_1
-    DetID: ["FD", "ATM"]
+    SampleNames: ["ATM"]
     Error: 112.925
     FlatPrior: false
     ParameterBounds: [0, 9999]
@@ -207,7 +207,7 @@ Systematics:
       FancyName: r_2
       ParameterName: r_2
     NuOscName: r_2
-    DetID: ["FD", "ATM"]
+    SampleNames: ["ATM"]
     Error: 111.050
     FlatPrior: false
     ParameterBounds: [0, 9999]
@@ -233,7 +233,7 @@ Systematics:
       FancyName: r_3
       ParameterName: r_3
     NuOscName: r_3
-    DetID: ["FD", "ATM"]
+    SampleNames: ["ATM"]
     Error: 3.000
     FlatPrior: false
     ParameterBounds: [0, 9999]
@@ -259,7 +259,7 @@ Systematics:
       FancyName: w_0
       ParameterName: w_0
     NuOscName: w_0
-    DetID: ["FD", "ATM"]
+    SampleNames: ["ATM"]
     Error: 0.100
     FlatPrior: false
     ParameterBounds: [0, 999]
@@ -285,7 +285,7 @@ Systematics:
       FancyName: w_1
       ParameterName: w_1
     NuOscName: w_1
-    DetID: ["FD", "ATM"]
+    SampleNames: ["ATM"]
     Error: 0.100
     FlatPrior: false
     ParameterBounds: [0, 999]
@@ -311,7 +311,7 @@ Systematics:
       FancyName: w_2
       ParameterName: w_2
     NuOscName: w_2
-    DetID: ["FD", "ATM"]
+    SampleNames: ["ATM"]
     Error: 0.100
     FlatPrior: false
     ParameterBounds: [0, 999]
@@ -337,7 +337,7 @@ Systematics:
       FancyName: w_3
       ParameterName: w_3
     NuOscName: w_3
-    DetID: ["FD", "ATM"]
+    SampleNames: ["ATM"]
     Error: 0.100
     FlatPrior: false
     ParameterBounds: [0, 999]
@@ -362,7 +362,7 @@ Systematics:
       FancyName: elecdensity_0
       ParameterName: elecdensity_0
     NuOscName: y_0
-    DetID: ["ATM"]
+    SampleNames: ["ATM"]
     Error: 0.028
     FlatPrior: false
     ParameterBounds: [0, 999]
@@ -378,7 +378,7 @@ Systematics:
       FancyName: elecdensity_1
       ParameterName: elecdensity_1
     NuOscName: y_1
-    DetID: ["ATM"]
+    SampleNames: ["ATM"]
     Error: 0.028
     FlatPrior: false
     ParameterBounds: [0, 999]
@@ -394,7 +394,7 @@ Systematics:
       FancyName: elecdensity_2
       ParameterName: elecdensity_2
     NuOscName: y_2
-    DetID: ["ATM"]
+    SampleNames: ["ATM"]
     Error: 0.028
     FlatPrior: true
     ParameterBounds: [0, 999]
@@ -410,7 +410,7 @@ Systematics:
       FancyName: elecdensity_3
       ParameterName: elecdensity_3
     NuOscName: y_3
-    DetID: ["ATM"]
+    SampleNames: ["ATM"]
     Error: 0.028
     FlatPrior: true
     ParameterBounds: [0, 999]
