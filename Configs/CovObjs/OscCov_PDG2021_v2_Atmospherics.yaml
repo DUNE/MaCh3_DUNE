@@ -135,7 +135,7 @@ Systematics:
     NuOscName: production_height
 
 
-    SampleNames: ["BeamFD_*", "ATM"]
+    SampleNames: ["ATM"]
     Error: 1.0
     FlatPrior: true
     ParameterBounds: [0, 999]

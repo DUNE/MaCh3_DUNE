@@ -11,7 +11,7 @@ Systematics:
     NuOscName: sin2_th12
 
 
-    SampleNames: ["FD_*", "ATM"]
+    SampleNames: ["BeamFD_*", "ATM"]
     Error: 0.0129961532770277840
     FlatPrior: false
     ParameterBounds: [0, 1]
@@ -30,7 +30,7 @@ Systematics:
     NuOscName: sin2_th23
 
 
-    SampleNames: ["FD_*", "ATM"]
+    SampleNames: ["BeamFD_*", "ATM"]
     Error: 0.021
     # flip octant around point of maximal disappearance (0.5112)
     # this ensures we move to a parameter value which has the same oscillation probability
@@ -53,7 +53,7 @@ Systematics:
     NuOscName: sin2_th13
 
 
-    SampleNames: ["FD_*", "ATM"]
+    SampleNames: ["BeamFD_*", "ATM"]
     Error: 0.0007
     FlatPrior: false
     ParameterBounds: [0, 1]
@@ -73,7 +73,7 @@ Systematics:
     NuOscName: dm2_12
 
 
-    SampleNames: ["FD_*", "ATM"]
+    SampleNames: ["BeamFD_*", "ATM"]
     Error: 0.0000018
     FlatPrior: false
     ParameterBounds: [-999, 999]
@@ -92,7 +92,7 @@ Systematics:
     NuOscName: dm2_23
 
 
-    SampleNames: ["FD_*", "ATM"]
+    SampleNames: ["BeamFD_*", "ATM"]
     Error: 0.000034
     SpecialProposal:
       FlipParameter: 0.
@@ -113,7 +113,7 @@ Systematics:
     NuOscName: delta_cp
 
 
-    SampleNames: ["FD_*", "ATM"]
+    SampleNames: ["BeamFD_*", "ATM"]
     Error: 6.28331122896200340
     SpecialProposal:
       CircularBounds: [-3.141592, 3.141592]
@@ -135,7 +135,7 @@ Systematics:
     NuOscName: production_height
 
 
-    SampleNames: ["FD_*", "ATM"]
+    SampleNames: ["ATM"]
     Error: 1.0
     FlatPrior: true
     ParameterBounds: [0, 999]

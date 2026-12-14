@@ -135,7 +135,7 @@ Systematics:
     NuOscName: path_length
 
 
-    SampleNames: ["BeamFD*", "ATM"]
+    SampleNames: ["BeamFD*"]
     Error: 0.01
     FlatPrior: true
     ParameterBounds: [0, 9999]
@@ -154,7 +154,7 @@ Systematics:
     NuOscName: matter_density
 
 
-    SampleNames: ["BeamFD*", "ATM"]
+    SampleNames: ["BeamFD*"]
     Error: 0.01
     FlatPrior: true
     ParameterBounds: [0, 999]
