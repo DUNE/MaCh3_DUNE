@@ -152,8 +152,8 @@ Systematics:
 
 - Systematic:
     Names:
-      FancyName: r_1
-      ParameterName: r_1
+      FancyName: r_0
+      ParameterName: r_0
     NuOscName: r_0
     DetID: ["FD", "ATM"]
     Error: 61.075
@@ -166,20 +166,20 @@ Systematics:
     StepScale: 1.0
     Type: Oscillation
     Correlations:
-    - r_1: 1.00000
-    - r_2: 0.00103
-    - r_3: 0.00024
-    - r_4: -0.00180
-    - w_1: -0.00075
-    - w_2: -0.00953
-    - w_3: -0.00032
-    - w_4: 0.00162
+    - r_0: 1.00000
+    - r_1: 0.00103
+    - r_2: 0.00024
+    - r_3: -0.00180
+    - w_0: -0.00075
+    - w_1: -0.00953
+    - w_2: -0.00032
+    - w_3: 0.00162
 
 
 - Systematic:
     Names:
-      FancyName: r_2
-      ParameterName: r_2
+      FancyName: r_1
+      ParameterName: r_1
     NuOscName: r_1
     DetID: ["FD", "ATM"]
     Error: 112.925
@@ -192,20 +192,20 @@ Systematics:
     StepScale: 1.0
     Type: Oscillation
     Correlations:
-    - r_1: 0.00103
-    - r_2: 1.00000
-    - r_3: 0.00174
-    - r_4: -0.01246
-    - w_1: -0.01702
-    - w_2: -0.50650
-    - w_3: -0.20535
-    - w_4: 0.06791
+    - r_0: 0.00103
+    - r_1: 1.00000
+    - r_2: 0.00174
+    - r_3: -0.01246
+    - w_0: -0.01702
+    - w_1: -0.50650
+    - w_2: -0.20535
+    - w_3: 0.06791
 
 
 - Systematic:
     Names:
-      FancyName: r_3
-      ParameterName: r_3
+      FancyName: r_2
+      ParameterName: r_2
     NuOscName: r_2
     DetID: ["FD", "ATM"]
     Error: 111.050
@@ -218,20 +218,20 @@ Systematics:
     StepScale: 1.0
     Type: Oscillation
     Correlations:
-    - r_1: 0.00024
-    - r_2: 0.00174
-    - r_3: 1.00000
-    - r_4: 0.00012
-    - w_1: 0.00376
-    - w_2: 0.07809
-    - w_3: -0.12786
-    - w_4: -0.08755
+    - r_0: 0.00024
+    - r_1: 0.00174
+    - r_2: 1.00000
+    - r_3: 0.00012
+    - w_0: 0.00376
+    - w_1: 0.07809
+    - w_2: -0.12786
+    - w_3: -0.08755
 
 
 - Systematic:
     Names:
-      FancyName: r_4
-      ParameterName: r_4
+      FancyName: r_3
+      ParameterName: r_3
     NuOscName: r_3
     DetID: ["FD", "ATM"]
     Error: 3.000
@@ -244,20 +244,20 @@ Systematics:
     StepScale: 1.0
     Type: Oscillation
     Correlations:
-    - r_1: -0.00180
-    - r_2: -0.01246
-    - r_3: 0.00012
-    - r_4: 1.00000
-    - w_1: -0.00194
-    - w_2: -0.07305
-    - w_3: -0.04818
-    - w_4: -0.00052
+    - r_0: -0.00180
+    - r_1: -0.01246
+    - r_2: 0.00012
+    - r_3: 1.00000
+    - w_0: -0.00194
+    - w_1: -0.07305
+    - w_2: -0.04818
+    - w_3: -0.00052
 
 
 - Systematic:
     Names:
-      FancyName: w_1
-      ParameterName: w_1
+      FancyName: w_0
+      ParameterName: w_0
     NuOscName: w_0
     DetID: ["FD", "ATM"]
     Error: 0.100
@@ -270,20 +270,20 @@ Systematics:
     StepScale: 1.0
     Type: Oscillation
     Correlations:
-    - r_1: -0.00075
-    - r_2: -0.01702
-    - r_3: 0.00376
-    - r_4: -0.00194
-    - w_1: 1.00000
-    - w_2: -0.12050
-    - w_3: -0.00661
-    - w_4: 0.03424
+    - r_0: -0.00075
+    - r_1: -0.01702
+    - r_2: 0.00376
+    - r_3: -0.00194
+    - w_0: 1.00000
+    - w_1: -0.12050
+    - w_2: -0.00661
+    - w_3: 0.03424
 
 
 - Systematic:
     Names:
-      FancyName: w_2
-      ParameterName: w_2
+      FancyName: w_1
+      ParameterName: w_1
     NuOscName: w_1
     DetID: ["FD", "ATM"]
     Error: 0.100
@@ -296,20 +296,20 @@ Systematics:
     StepScale: 1.0
     Type: Oscillation
     Correlations:
-    - r_1: -0.00953
-    - r_2: -0.50650
-    - r_3: 0.07809
-    - r_4: -0.07305
-    - w_1: -0.12050
-    - w_2: 1.00000
-    - w_3: -0.70637
-    - w_4: 0.75434
+    - r_0: -0.00953
+    - r_1: -0.50650
+    - r_2: 0.07809
+    - r_3: -0.07305
+    - w_0: -0.12050
+    - w_1: 1.00000
+    - w_2: -0.70637
+    - w_3: 0.75434
 
 
 - Systematic:
     Names:
-      FancyName: w_3
-      ParameterName: w_3
+      FancyName: w_2
+      ParameterName: w_2
     NuOscName: w_2
     DetID: ["FD", "ATM"]
     Error: 0.100
@@ -322,20 +322,20 @@ Systematics:
     StepScale: 1.0
     Type: Oscillation
     Correlations:
-    - r_1: -0.00032
-    - r_2: -0.20535
-    - r_3: -0.12786
-    - r_4: -0.04818
-    - w_1: -0.00661
-    - w_2: -0.70637
-    - w_3: 1.00000
-    - w_4: -0.93205
+    - r_0: -0.00032
+    - r_1: -0.20535
+    - r_2: -0.12786
+    - r_3: -0.04818
+    - w_0: -0.00661
+    - w_1: -0.70637
+    - w_2: 1.00000
+    - w_3: -0.93205
 
 
 - Systematic:
     Names:
-      FancyName: w_4
-      ParameterName: w_4
+      FancyName: w_3
+      ParameterName: w_3
     NuOscName: w_3
     DetID: ["FD", "ATM"]
     Error: 0.100
@@ -348,20 +348,36 @@ Systematics:
     StepScale: 1.0
     Type: Oscillation
     Correlations:
-    - r_1: 0.00162
-    - r_2: 0.06791
-    - r_3: -0.08755
-    - r_4: -0.00052
-    - w_1: 0.03424
-    - w_2: 0.75434
-    - w_3: -0.93205
-    - w_4: 1.00000
+    - r_0: 0.00162
+    - r_1: 0.06791
+    - r_2: -0.08755
+    - r_3: -0.00052
+    - w_0: 0.03424
+    - w_1: 0.75434
+    - w_2: -0.93205
+    - w_3: 1.00000
+
+- Systematic:
+    Names:
+      FancyName: elecdensity_0
+      ParameterName: elecdensity_0
+    NuOscName: y_0
+    DetID: ["ATM"]
+    Error: 0.028
+    FlatPrior: false
+    ParameterBounds: [0, 999]
+    ParameterGroup: Osc
+    ParameterValues:
+      Generated: 0.468
+      PreFitValue: 0.468
+    StepScale: 1.0
+    Type: Oscillation
 
 - Systematic:
     Names:
       FancyName: elecdensity_1
       ParameterName: elecdensity_1
-    NuOscName: y_0
+    NuOscName: y_1
     DetID: ["ATM"]
     Error: 0.028
     FlatPrior: false
@@ -377,22 +393,6 @@ Systematics:
     Names:
       FancyName: elecdensity_2
       ParameterName: elecdensity_2
-    NuOscName: y_1
-    DetID: ["ATM"]
-    Error: 0.028
-    FlatPrior: false
-    ParameterBounds: [0, 999]
-    ParameterGroup: Osc
-    ParameterValues:
-      Generated: 0.468
-      PreFitValue: 0.468
-    StepScale: 1.0
-    Type: Oscillation
-
-- Systematic:
-    Names:
-      FancyName: elecdensity_3
-      ParameterName: elecdensity_3
     NuOscName: y_2
     DetID: ["ATM"]
     Error: 0.028
@@ -407,8 +407,8 @@ Systematics:
 
 - Systematic:
     Names:
-      FancyName: elecdensity_4
-      ParameterName: elecdensity_4
+      FancyName: elecdensity_3
+      ParameterName: elecdensity_3
     NuOscName: y_3
     DetID: ["ATM"]
     Error: 0.028
