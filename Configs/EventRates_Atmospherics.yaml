@@ -2,7 +2,7 @@
 #=============================================================================
 
 General:
-  OutputFile: "DuneEventRates_4RecoY_quarter_Danroot"
+  OutputFile: "DuneEventRates_4RecoY_qrt1_hlf_dan.root"
 
   DUNESamples:
     - "Configs/Samples/SampleHandler_FD_Atm.yaml"

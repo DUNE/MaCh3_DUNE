@@ -14,16 +14,16 @@ void plot_min_llh_vs_mc_3()
 
     // Four Quarter MC files
     const char* quarterFiles[4] = {
-        "DuneEventRates_4RecoY_quarter1_wrong.root",
-        "DuneEventRates_4RecoY_quarter2_wrong.root",
-        "DuneEventRates_4RecoY_quarter3_wrong.root",
-        "DuneEventRates_4RecoY_quarter4_wrong.root"
+        "DuneEventRates_4RecoY_qrt1.root",
+        "DuneEventRates_4RecoY_qrt2.root",
+        "DuneEventRates_4RecoY_qrt3.root",
+        "DuneEventRates_4RecoY_qrt4.root"
     };
 
     // Two Half MC files
     const char* halfFiles[2] = {
-        "DuneEventRates_4RecoY_halfA_wrong.root",
-        "DuneEventRates_4RecoY_halfB_wrong.root"
+        "DuneEventRates_4RecoY_hlf1.root",
+        "DuneEventRates_4RecoY_hlf2.root"
     };
 
     // Full MC file
