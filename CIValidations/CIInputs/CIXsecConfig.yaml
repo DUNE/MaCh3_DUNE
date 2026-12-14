@@ -14,8 +14,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     SplineInformation:
       Mode: [0]
       SplineName: ccdummy
@@ -34,8 +33,7 @@ Systematics:
       Generated: 0.5
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     SplineInformation:
       Mode: [14]
       SplineName: ncdummy
@@ -54,8 +52,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -71,8 +68,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -88,8 +84,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -105,8 +100,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -122,8 +116,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -139,8 +132,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -156,8 +148,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -173,8 +164,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -190,8 +180,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -207,8 +196,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -224,8 +212,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -241,8 +228,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -258,8 +244,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -275,8 +260,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -292,8 +276,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -309,8 +292,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -326,8 +308,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -343,8 +324,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -360,8 +340,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -377,8 +356,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -394,8 +372,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -411,8 +388,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -428,8 +404,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -445,8 +420,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -462,8 +436,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -479,8 +452,7 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
 
 - Systematic:
@@ -496,6 +468,5 @@ Systematics:
       Generated: 1.
       PreFitValue: 1.
     SampleNames: ["BeamND", "BeamFD*", "ATM"]
-    StepScale:
-      MCMC: 0.2
+    StepScale: 0.2
     Type: Norm
