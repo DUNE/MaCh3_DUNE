@@ -19,6 +19,11 @@
 #include "TH2.h"
 #include "TH3.h"
 
+#include "TSpline.h"
+#include "TH2D.h"
+#include <algorithm>
+#include <cmath>
+
 #pragma GCC diagnostic pop
 
 SampleHandlerAtm::SampleHandlerAtm(std::string mc_version_, ParameterHandlerGeneric* xsec_cov_, const std::shared_ptr<OscillationHandler>&  Oscillator_) : SampleHandlerBase(mc_version_, xsec_cov_, Oscillator_) {
@@ -325,11 +330,26 @@ void SampleHandlerAtm::RegisterFunctionalParameters() {
   
   if (AtmFluxSystematicParameterNames.size()!=0) {
     RegisterIndividualFunctionalParameter(dunemcSamples, AtmFluxSystematicParameterNames, [](std::vector<double> const &, dunemc_atm &Event) {      
-      Event.TotalAtmFluxSystematicWeight = 1.0 + *Event.AtmFluxSystParVal * (Event.AtmFluxSystFactor - 1.0);
+      // Honda envelope: linear 1 + p*delta, smooth exponential tail below alpha so the weight never goes negative
+      const double wLin = 1.0 + *Event.AtmFluxSystParVal * Event.AtmFluxSystFactor;
+      constexpr double alpha = 0.01;
+      Event.TotalAtmFluxSystematicWeight = (wLin >= alpha) ? wLin : alpha * std::exp(wLin / alpha - 1.0);
 
-      for (size_t iWeight=0;iWeight<Event.atmflux_w_pointers.size();iWeight++) {
-	Event.TotalAtmFluxSystematicWeight *= *(Event.atmflux_w_pointers[iWeight]);
+      // Model-to-model ratios redistribute between flavors at fixed total
+      if (Event.atmflux_w_pointers.size() == 2) { // Inside spline grid: [0] TotalRatio, [1] own-flavor nu / nubar
+        const double RT = *Event.atmflux_w_pointers[0];
+        const double Rf = *Event.atmflux_w_pointers[1];
+        const double r = Event.atmflux_r;
+        const double s = Event.atmflux_s;
+
+        const double w_e = (1.0 + r) / (1.0 + RT * r); // mu vs e, (mu + e) fixed
+        const double w_mu = RT * w_e;
+        const double w_nubar = (1.0 + s) / (1.0 + Rf * s); // nu vs nubar, that flavor's total fixed
+        const double w_nu = Rf * w_nubar;
+
+        Event.TotalAtmFluxSystematicWeight *= (Event.atmflux_isMu ? w_mu : w_e) * (Event.atmflux_isNu ? w_nu : w_nubar);
       }
+      // Outside the grid: no pointers->no model-to-model weight
     });
   }
 
@@ -922,13 +942,34 @@ void SampleHandlerAtm::SetupAtmFluxSplineSystematics() {
   if (!AtmFluxShapeSystNode.IsNull()) {
     AtmFluxShapeSplines = new SetHandler(AtmFluxShapeSystNode);
     AtmFluxShapeSplines->SetDialValuePointers(AtmFluxModelToModelParamNames, AtmFluxModelToModelParamPointers);
-    
+
     MACH3LOG_INFO("Setting up AtmFluxShapeSysts spline pointers...");
     TFile* AtmFluxShapeTemplateHistogramFile = TFile::Open((AtmFluxShapeSystNode["InputFileName"].as<std::string>()).c_str());
     TH2D* AtmFluxShapeTemplateHistogram = AtmFluxShapeTemplateHistogramFile->Get<TH2D>((AtmFluxShapeSystNode["TemplateHistogram"].as<std::string>()).c_str());
     AtmFluxShapeTemplateHistogram->SetDirectory(0);
+
+    // Honda flavor ratios per bin (written by FluxComparison) (read ratio maps before it's deleted)
+    TH2D* HondaRatioTotal = AtmFluxShapeTemplateHistogramFile->Get<TH2D>("HondaRatio_Total");
+    TH2D* HondaRatioNuE = AtmFluxShapeTemplateHistogramFile->Get<TH2D>("HondaRatio_NuE");
+    TH2D* HondaRatioNuM = AtmFluxShapeTemplateHistogramFile->Get<TH2D>("HondaRatio_NuM");
+    if (!HondaRatioTotal || !HondaRatioNuE || !HondaRatioNuM) {
+      MACH3LOG_ERROR("HondaRatio_* histograms not found in AtmFluxShape spline file. Regenerate it with the updated FluxComparison");
+      throw MaCh3Exception(__FILE__, __LINE__);
+    }
+    HondaRatioTotal->SetDirectory(0); HondaRatioNuE->SetDirectory(0); HondaRatioNuM->SetDirectory(0);
+
     delete AtmFluxShapeTemplateHistogramFile;
-    
+
+    // Before loop, find each dial's position by name. Pointer order follows AtmFluxModelToModelParamNames--order in covariance YAML
+    auto IndexOf = [&](const std::string& Name) -> int {
+      auto it = std::find(AtmFluxModelToModelParamNames.begin(), AtmFluxModelToModelParamNames.end(), Name);
+      return (it == AtmFluxModelToModelParamNames.end()) ? -1 : static_cast<int>(it - AtmFluxModelToModelParamNames.begin());
+    };
+    const int iTotal = IndexOf("TotalRatio");
+    const int iNuE = IndexOf("NuERatio");
+    const int iNuM = IndexOf("NuMRatio");
+    size_t nOutsideGrid = 0; // Count evs with no spline (outside 0.1-10 GeV grid)
+
     for (size_t iEvent=0;iEvent<dunemcSamples.size();iEvent+=2) {
       if ((iEvent % (dunemcSamples.size()/5))==0) {
         MACH3LOG_INFO("\tProcessing entry: {}/{}",iEvent,dunemcSamples.size());
@@ -938,10 +979,35 @@ void SampleHandlerAtm::SetupAtmFluxSplineSystematics() {
       AtmFluxShapeParameterValues[0] = AtmFluxShapeTemplateHistogram->GetXaxis()->FindBin(dunemcSamples[iEvent].neutrinoenergy_true);
       AtmFluxShapeParameterValues[1] = AtmFluxShapeTemplateHistogram->GetYaxis()->FindBin(dunemcSamples[iEvent].coszenith_true);
 
-      std::vector<const double*> Pointers = AtmFluxShapeSplines->ReturnSplineWeightPointers(AtmFluxModelToModelParamNames,AtmFluxModelToModelDimensionNames,AtmFluxShapeParameterValues);
-      dunemcSamples[iEvent].atmflux_w_pointers = Pointers;
-      dunemcSamples[iEvent+1].atmflux_w_pointers = Pointers;
+      std::vector<const double*> AllPointers = AtmFluxShapeSplines->ReturnSplineWeightPointers(AtmFluxModelToModelParamNames,AtmFluxModelToModelDimensionNames,AtmFluxShapeParameterValues); // Rename Pointers to AllPointers
+
+      // Outside spline grid SetHandler returns no pointers -> keep old behavior (no m2m weight)
+      if (AllPointers.size() != AtmFluxModelToModelParamNames.size()) {
+        dunemcSamples[iEvent].atmflux_w_pointers   = AllPointers;
+        dunemcSamples[iEvent+1].atmflux_w_pointers = AllPointers;
+        nOutsideGrid += 2;
+        continue;
+      }
+
+      // Each copy gets TotalRatio + only its own flavor's nu / nubar ratio
+      for (size_t iCopy : {iEvent, iEvent+1}) {
+        std::vector<const double*> Selected;
+        const int Flav = std::abs(dunemcSamples[iCopy].neutrinoflavour_generated);
+        if (iTotal >= 0) Selected.push_back(AllPointers[iTotal]); // Always Total first
+        if (Flav == 12 && iNuE >= 0) Selected.push_back(AllPointers[iNuE]);
+        if (Flav == 14 && iNuM >= 0) Selected.push_back(AllPointers[iNuM]);
+        dunemcSamples[iCopy].atmflux_w_pointers = Selected;
+
+        // Honda ratios in this bin + flavor flags for ratio-preserving weight
+        const int xb = static_cast<int>(AtmFluxShapeParameterValues[0]);
+        const int yb = static_cast<int>(AtmFluxShapeParameterValues[1]);
+        dunemcSamples[iCopy].atmflux_r = HondaRatioTotal->GetBinContent(xb, yb);
+        dunemcSamples[iCopy].atmflux_s = (Flav == 12 ? HondaRatioNuE : HondaRatioNuM)->GetBinContent(xb, yb);
+        dunemcSamples[iCopy].atmflux_isMu = (Flav == 14);
+        dunemcSamples[iCopy].atmflux_isNu = (dunemcSamples[iCopy].neutrinoflavour_generated > 0);
+      }
     }
+    MACH3LOG_INFO("AtmFluxShape: {} / {} events outside spline grid (no model-to-model weight)", nOutsideGrid, dunemcSamples.size());
   } else {
     MACH3LOG_INFO("Not setting up AtmFluxShapeSysts");
   }
